@@ -762,9 +762,9 @@
             </div>
 
             <div class="field">
-              <label for="voiceSelect">Caller Voice (Indian English auto-selected)</label>
+              <label for="voiceSelect">Caller Voice</label>
               <select id="voiceSelect">
-                <option value="">🇮🇳 Auto Best Voice (en-IN first)</option>
+                <option value="">🔊 Default System Voice (Most Reliable)</option>
               </select>
             </div>
           </div>
@@ -817,7 +817,7 @@
 
   <div id="toast" class="toast"></div>
   <!-- Persistent HTML5 Audio element: plays via iOS Media Playback channel (works even in Silent Mode!) -->
-  <audio id="beatPlayer" playsinline preload="auto" src="./sounds/dhol.wav"></audio>
+  <audio id="beatPlayer" playsinline preload="auto" src="./sounds/dhol.wav" data-beat="dhol"></audio>
 
   <script>
     // =========================================================================
@@ -960,24 +960,25 @@
 
     // =========================================================================
     // 2. iPHONE SAFARI + DESKTOP AUDIO ENGINE
-    //    Uses persistent HTML5 <audio> (plays even in iOS Silent Mode!) +
-    //    AudioContext fallback + clean non-cancelling SpeechSynthesis queue
+    //    - Primary beats: Persistent HTML5 <audio> (plays even in iOS Silent Mode!)
+    //      NEVER seeks currentTime when readyState === 0 (avoids iOS InvalidStateError)
+    //    - Fallback beats: Decoded Web Audio API buffers (properly decoded after AudioContext init)
+    //    - Emergency fallback: Pure Web Audio synth beat (zero network needed)
+    //    - Speech: Clean iOS Safari queue using installed System Default voice by default
     // =========================================================================
     let hasLocalMacServer = false;
     let isMuted = false;
     let audioToken = 0;
 
     const beatPlayer = document.getElementById("beatPlayer");
-    const blobUrls = {};
+    const rawArrayBuffers = {};
     const decodedBuffers = {};
-    const fetchPromises = {};
     let audioCtx = null;
     let gainNode = null;
     let activeBufferSource = null;
-    let iosUnlocked = false;
+    let iosSpeechUnlocked = false;
     let wakeLock = null;
     let availableVoices = [];
-    // Strong ref prevents iOS Safari / WebKit GC from killing active utterances mid-speech
     window.__activeUtterance = null;
 
     const BEAT_NAMES = ["dhol", "nagin", "hero", "masala", "shabaash"];
@@ -986,34 +987,64 @@
       return isMuted ? 0 : parseInt(el.volumeSlider.value, 10) / 100;
     }
 
+    function decodeRawBuffer(name) {
+      if (!audioCtx || !rawArrayBuffers[name] || decodedBuffers[name]) return;
+      try {
+        const copy = rawArrayBuffers[name].slice(0);
+        const p = audioCtx.decodeAudioData(
+          copy,
+          (buf) => { decodedBuffers[name] = buf; },
+          () => {}
+        );
+        if (p && typeof p.then === "function") {
+          p.then((buf) => { decodedBuffers[name] = buf; }).catch(() => {});
+        }
+      } catch (_) {}
+    }
+
     function preloadAllSounds() {
       BEAT_NAMES.forEach((name) => {
-        if (fetchPromises[name]) return;
-        fetchPromises[name] = fetch(`./sounds/${name}.wav`)
+        if (rawArrayBuffers[name]) {
+          decodeRawBuffer(name);
+          return;
+        }
+        fetch(`./sounds/${name}.wav`)
           .then(r => {
             if (!r.ok) throw new Error(`HTTP ${r.status}`);
             return r.arrayBuffer();
           })
           .then(arr => {
-            blobUrls[name] = URL.createObjectURL(new Blob([arr], { type: "audio/wav" }));
-            if (audioCtx) {
-              const p = audioCtx.decodeAudioData(
-                arr.slice(0),
-                (buf) => { decodedBuffers[name] = buf; },
-                () => {}
-              );
-              if (p && typeof p.then === "function") {
-                p.then((buf) => { decodedBuffers[name] = buf; }).catch(() => {});
-              }
-            }
+            rawArrayBuffers[name] = arr;
+            decodeRawBuffer(name);
           })
           .catch(() => {});
       });
     }
 
+    // Pure Web Audio fallback chime if both HTML5 <audio> and WAV buffers fail
+    function playEmergencySynthDhol(vol) {
+      if (!audioCtx || !gainNode) return;
+      try {
+        const t = audioCtx.currentTime + 0.01;
+        gainNode.gain.setValueAtTime(vol, t);
+        [0, 0.22, 0.44].forEach((offset, idx) => {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(175 + idx * 15, t + offset);
+          osc.frequency.exponentialRampToValueAtTime(52, t + offset + 0.16);
+          g.gain.setValueAtTime(0.85, t + offset);
+          g.gain.exponentialRampToValueAtTime(0.001, t + offset + 0.18);
+          osc.connect(g);
+          g.connect(gainNode);
+          osc.start(t + offset);
+          osc.stop(t + offset + 0.20);
+        });
+      } catch (_) {}
+    }
+
     // MUST be called synchronously inside user tap handlers to unlock iOS Safari audio!
     function unlockIOSAudioSync() {
-      // 1. Unlock Web Audio Context (fallback engine)
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (Ctx) {
         if (!audioCtx) {
@@ -1032,23 +1063,19 @@
           src.connect(audioCtx.destination);
           src.start(0);
         } catch (_) {}
+        // Now that audioCtx exists, decode any already-fetched WAVs!
+        BEAT_NAMES.forEach(decodeRawBuffer);
       }
 
-      if (iosUnlocked) return;
-      iosUnlocked = true;
-
-      // Prime iOS Safari speechSynthesis synchronously inside the first tap without calling cancel()
-      if ("speechSynthesis" in window) {
+      if (!iosSpeechUnlocked && "speechSynthesis" in window) {
+        iosSpeechUnlocked = true;
         try {
-          const prime = new SpeechSynthesisUtterance(".");
-          prime.volume = 0.01;
-          prime.rate = 2;
+          const prime = new SpeechSynthesisUtterance("");
+          prime.volume = 0;
           window.__activeUtterance = prime;
           window.speechSynthesis.speak(prime);
         } catch (_) {}
       }
-
-      preloadAllSounds();
     }
 
     function useMacNativeAudio() {
@@ -1083,19 +1110,21 @@
       if (!("speechSynthesis" in window)) return;
       availableVoices = window.speechSynthesis.getVoices() || [];
       const prev = el.voiceSelect.value;
-      el.voiceSelect.innerHTML = '<option value="">🇮🇳 Auto Best Voice (en-IN first)</option>';
+      el.voiceSelect.innerHTML = '<option value="">🔊 Default System Voice (Most Reliable)</option>';
 
+      // Prefer locally installed voices on iOS/macOS so we never pick an un-downloaded voice
       const sorted = [...availableVoices].sort((a, b) => {
         const score = (v) => {
           const lang = (v.lang || "").toLowerCase();
           const name = (v.name || "").toLowerCase();
-          if (name.includes("rishi")) return 0;
-          if (lang.startsWith("en-in")) return 1;
-          if (lang.startsWith("hi-in")) return 2;
-          if (lang.startsWith("en-gb")) return 3;
-          if (lang.startsWith("en-us")) return 4;
-          if (lang.startsWith("en")) return 5;
-          return 6;
+          const localBoost = v.localService ? 0 : 10;
+          if (name.includes("rishi")) return localBoost + 0;
+          if (lang.startsWith("en-in")) return localBoost + 1;
+          if (lang.startsWith("hi-in")) return localBoost + 2;
+          if (lang.startsWith("en-gb")) return localBoost + 3;
+          if (lang.startsWith("en-us")) return localBoost + 4;
+          if (lang.startsWith("en")) return localBoost + 5;
+          return localBoost + 6;
         };
         return score(a) - score(b);
       });
@@ -1121,12 +1150,8 @@
       if (selected) {
         return availableVoices.find(v => v.name === selected) || null;
       }
-      const rishi = availableVoices.find(v => (v.name || "").toLowerCase().includes("rishi"));
-      if (rishi) return rishi;
-      const enIn = availableVoices.find(v => (v.lang || "").toLowerCase().startsWith("en-in"));
-      if (enIn) return enIn;
-      const enAny = availableVoices.find(v => (v.lang || "").toLowerCase().startsWith("en"));
-      return enAny || availableVoices[0] || null;
+      // Return null for "Default System Voice" so iPhone iOS always uses its working installed voice!
+      return null;
     }
 
     async function stopAllAudio() {
@@ -1176,23 +1201,30 @@
       }
 
       // Primary: Persistent HTML5 <audio> element (plays loud on iPhone even in Silent Mode!)
+      let htmlErr = "";
       try {
-        const targetSrc = blobUrls[beat] || `./sounds/${beat}.wav`;
         beatPlayer.pause();
-        if (beatPlayer.dataset.loadedSrc !== targetSrc) {
-          beatPlayer.src = targetSrc;
-          beatPlayer.dataset.loadedSrc = targetSrc;
+        if (beatPlayer.dataset.beat !== beat) {
+          beatPlayer.src = `./sounds/${beat}.wav`;
+          beatPlayer.dataset.beat = beat;
+        } else if (beatPlayer.readyState > 0) {
+          try { beatPlayer.currentTime = 0; } catch (_) {}
         }
-        beatPlayer.currentTime = 0;
         beatPlayer.volume = Math.min(1, vol);
         await beatPlayer.play();
+        el.audioStatusHint.textContent = `🔊 Playing ${beat}.wav (Media Audio)`;
         return beat === "shabaash" ? 1100 : 850;
-      } catch (_) {
-        // Fallback: Unlocked Web Audio API buffer playback
+      } catch (err) {
+        htmlErr = err && err.name ? err.name : "play-blocked";
+      }
+
+      // Fallback 1: Unlocked Web Audio API decoded WAV buffer
+      try {
+        decodeRawBuffer(beat);
         const buffer = decodedBuffers[beat];
         if (buffer && audioCtx && gainNode) {
           if (audioCtx.state === "suspended") {
-            try { await audioCtx.resume(); } catch (_) {}
+            await audioCtx.resume();
           }
           if (activeBufferSource) {
             try { activeBufferSource.stop(); } catch (_) {}
@@ -1203,10 +1235,15 @@
           src.connect(gainNode);
           src.start(0);
           activeBufferSource = src;
+          el.audioStatusHint.textContent = `🔊 Playing ${beat}.wav (Web Audio)`;
           return Math.min(900, Math.round(buffer.duration * 780));
         }
-      }
-      return 0;
+      } catch (_) {}
+
+      // Fallback 2: Pure synth Dhol beat
+      playEmergencySynthDhol(vol);
+      el.audioStatusHint.textContent = `🔊 Playing synth beat (HTML5: ${htmlErr})`;
+      return 620;
     }
 
     function getPaceConfig() {
@@ -1259,11 +1296,15 @@
             if (voice) {
               u.voice = voice;
               u.lang = voice.lang;
-            } else {
-              u.lang = "en-IN";
             }
+            u.onstart = () => {
+              el.audioStatusHint.textContent = `🎙️ Voice active${voice ? ` (${voice.name})` : " (System)"}`;
+            };
             u.onend = finish;
-            u.onerror = finish;
+            u.onerror = (ev) => {
+              el.audioStatusHint.textContent = `⚠️ Voice error: ${(ev && ev.error) || "blocked"}`;
+              finish();
+            };
             window.__activeUtterance = u;
             // Only resume if paused; NEVER call cancel() between sequential lines on iOS Safari!
             if (window.speechSynthesis.paused) {
