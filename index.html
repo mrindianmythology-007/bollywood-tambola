@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Bollywood Tambola" />
+  <meta name="theme-color" content="#14080e" />
+  <title>🎬 Bollywood Masala Tambola Caller (1–90)</title>
+  <style>
+    :root {
+      --bg: #14080e;
+      --surface: #220d17;
+      --surface-2: #2f1220;
+      --border: #4d2036;
+      --gold: #f5b942;
+      --gold-soft: rgba(245, 185, 66, 0.16);
+      --crimson: #e11d48;
+      --crimson-hover: #f43f5e;
+      --text: #fff7ed;
+      --muted: #d6b6c2;
+      --green: #22c55e;
+      --red: #fb7185;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(225, 29, 72, 0.22), transparent 42%),
+        radial-gradient(circle at 85% 10%, rgba(245, 185, 66, 0.16), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: max(14px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .logo-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--crimson), #9f1239);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 20px rgba(225, 29, 72, 0.35);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .pill strong { color: var(--gold); }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 14px;
+      min-height: 42px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform 0.12s ease, opacity 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    button:hover:not(:disabled) { border-color: var(--gold); }
+    button:active:not(:disabled) { transform: scale(0.97); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 7px 11px;
+      font-size: 12.5px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--crimson), #be123c);
+      border-color: var(--gold);
+      color: #fff;
+      padding: 11px 18px;
+      font-size: 14px;
+      box-shadow: 0 6px 18px rgba(225, 29, 72, 0.32);
+    }
+    .btn-primary:hover:not(:disabled) { background: linear-gradient(135deg, var(--crimson-hover), var(--crimson)); }
+
+    .btn-gold {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-sound-on {
+      border-color: var(--green);
+      color: var(--green);
+      background: rgba(34, 197, 94, 0.12);
+    }
+    .btn-sound-off {
+      border-color: var(--red);
+      color: var(--red);
+      background: rgba(251, 113, 133, 0.12);
+    }
+
+    /* Main Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 860px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    /* Marquee Bulbs */
+    .marquee {
+      height: 14px;
+      background: #1a0911;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 10px;
+    }
+    .bulb {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+      animation: glow 1.5s ease-in-out infinite;
+    }
+    .bulb:nth-child(even) {
+      background: var(--crimson-hover);
+      box-shadow: 0 0 8px var(--crimson-hover);
+      animation-delay: 0.75s;
+    }
+    @keyframes glow {
+      0%, 100% { opacity: 0.38; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    .stage-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .status-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    .dot.live { background: var(--green); box-shadow: 0 0 10px var(--green); }
+
+    /* Equalizer */
+    .eq-wrap { display: flex; align-items: center; gap: 8px; }
+    .mic-badge { font-size: 12px; font-weight: 700; color: var(--gold); display: none; }
+    .mic-badge.show { display: inline-flex; align-items: center; gap: 4px; }
+
+    .eq {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 18px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .eq span {
+      width: 3px;
+      height: 12px;
+      border-radius: 99px;
+      background: var(--gold);
+      transform: scaleY(0.25);
+      transform-origin: bottom;
+    }
+    .eq.active span:nth-child(odd) { background: var(--crimson-hover); }
+    .eq.active span:nth-child(1) { animation: eq 0.42s infinite 0.00s; }
+    .eq.active span:nth-child(2) { animation: eq 0.36s infinite 0.09s; }
+    .eq.active span:nth-child(3) { animation: eq 0.46s infinite 0.04s; }
+    .eq.active span:nth-child(4) { animation: eq 0.39s infinite 0.14s; }
+    .eq.active span:nth-child(5) { animation: eq 0.44s infinite 0.07s; }
+    .eq.active span:nth-child(6) { animation: eq 0.38s infinite 0.12s; }
+    @keyframes eq {
+      0%, 100% { transform: scaleY(0.22); }
+      50% { transform: scaleY(1); }
+    }
+
+    /* Ball + Rhyme */
+    .spotlight-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 4px 0;
+    }
+    @media (max-width: 560px) {
+      .spotlight-row { flex-direction: column; text-align: center; gap: 12px; }
+    }
+
+    .ball {
+      width: 126px;
+      height: 126px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #f5b942 0%, #e11d48 56%, #881337 100%);
+      border: 4px solid var(--gold);
+      box-shadow: 0 12px 34px rgba(225, 29, 72, 0.45), inset 0 4px 12px rgba(255, 255, 255, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    .ball.pop {
+      animation: ballPop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes ballPop {
+      0% { transform: scale(0.55) rotate(-20deg); opacity: 0.3; }
+      60% { transform: scale(1.1) rotate(5deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .ball-emoji { font-size: 20px; line-height: 1; margin-bottom: 2px; }
+    .ball-num { font-size: 48px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+    .ball-digits { font-size: 12px; font-weight: 700; opacity: 0.92; margin-top: 3px; }
+
+    .rhyme-box { flex: 1; min-width: 0; }
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 185, 66, 0.45);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .rhyme-text {
+      margin: 0 0 6px;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.32;
+    }
+    .rhyme-sub {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Countdown */
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--crimson-hover));
+      transition: width 0.08s linear;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    @media (max-width: 560px) {
+      .controls-row .btn-primary,
+      .controls-row #nextBtn { flex: 1 1 44%; }
+    }
+    .controls-row .ml-auto { margin-left: auto; }
+
+    .recent-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .recent-chip {
+      min-height: 32px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .recent-chip.latest {
+      background: var(--crimson);
+      border-color: var(--gold);
+      color: #fff;
+    }
+
+    /* Soundboard Panel */
+    .panel-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      height: 100%;
+    }
+    .panel-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+    select, input[type="text"] {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+    }
+    select:focus, input[type="text"]:focus { outline: none; border-color: var(--gold); }
+    input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
+
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .toggle-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .toggle-box input { accent-color: var(--gold); width: 16px; height: 16px; cursor: pointer; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .sound-check-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .ios-tip {
+      font-size: 11.5px;
+      color: var(--muted);
+      background: rgba(245, 185, 66, 0.08);
+      border: 1px dashed rgba(245, 185, 66, 0.35);
+      border-radius: 10px;
+      padding: 7px 10px;
+    }
+
+    /* Verify Panel */
+    .verify-card {
+      padding: 14px 16px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .verify-card.open { display: flex; }
+    .verify-results {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .v-badge {
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      border: 1px solid;
+    }
+    .v-ok { color: var(--green); border-color: var(--green); background: rgba(34, 197, 94, 0.12); }
+    .v-no { color: var(--red); border-color: var(--red); background: rgba(251, 113, 133, 0.12); }
+
+    /* Master Board 1-90 */
+    .board-card {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .board-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .legend {
+      display: flex;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .swatch { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+
+    /* 10-column grid fits all 90 numbers cleanly on both iPhone & Desktop */
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+    }
+    @media (max-width: 480px) {
+      .board-grid { gap: 4px; }
+    }
+
+    .cell {
+      height: 42px;
+      min-height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: rgba(214, 182, 194, 0.55);
+      font-size: 13.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      cursor: default;
+    }
+    @media (max-width: 480px) {
+      .cell { height: 36px; font-size: 12px; border-radius: 7px; }
+    }
+    .cell.called {
+      background: rgba(245, 185, 66, 0.18);
+      border-color: var(--gold);
+      color: var(--gold);
+      cursor: pointer;
+    }
+    .cell.latest {
+      background: linear-gradient(135deg, var(--crimson), #be123c);
+      border: 2px solid var(--gold);
+      color: #fff;
+      box-shadow: 0 0 14px rgba(245, 185, 66, 0.55);
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: #2b101d;
+      border: 1px solid var(--gold);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 99;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo-badge">🎬</div>
+        <div>
+          <h1>Bollywood Masala Tambola</h1>
+          <p class="subtitle">Random 1–90 • Zero Repeats • Filmi Rhymes + Dhol &amp; Nagin Sound</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="pill">
+          Called <strong id="calledCount">0</strong>/90 &nbsp;|&nbsp; Left <strong id="leftCount">90</strong>
+        </div>
+        <button id="muteQuickBtn" class="btn-sm btn-sound-on" type="button">🔊 Sound ON</button>
+        <button id="toggleVerifyBtn" class="btn-sm" type="button">🎟️ Verify</button>
+      </div>
+    </header>
+
+    <div class="main-grid">
+      <!-- Spotlight Stage -->
+      <section class="card">
+        <div class="marquee" aria-hidden="true">
+          <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+          <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+          <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        </div>
+
+        <div class="stage-body">
+          <div class="status-row">
+            <div class="status-left">
+              <span id="statusDot" class="dot"></span>
+              <span id="statusLabel">Curtain Up — Ready!</span>
+            </div>
+            <div class="eq-wrap">
+              <span id="micBadge" class="mic-badge">🎙️ Speaking</span>
+              <div id="rhythmEq" class="eq" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="spotlight-row">
+            <div id="ballOuter" class="ball">
+              <span id="ballEmoji" class="ball-emoji">🎥</span>
+              <span id="ballNumber" class="ball-num">--</span>
+              <span id="ballDigits" class="ball-digits">1 to 90</span>
+            </div>
+
+            <div class="rhyme-box">
+              <div id="beatTag" class="tag-pill">🌟 Blockbuster Showtime</div>
+              <p id="rhymeLine" class="rhyme-text">
+                Tap <span style="color:var(--gold)">Start Show</span> or <span style="color:var(--gold)">Sound Check</span> to start Bollywood beats &amp; voice!
+              </p>
+              <p id="callSpokenSub" class="rhyme-sub">
+                Crypto Fisher–Yates shuffle of 1–90 loaded — zero repeats guaranteed.
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <div class="bar-head">
+              <span id="countdownLabel">Auto-call paused</span>
+              <span id="progressPct">0%</span>
+            </div>
+            <div class="bar-track">
+              <div id="countdownBar" class="bar-fill"></div>
+            </div>
+          </div>
+
+          <div class="controls-row">
+            <button id="autoToggleBtn" class="btn-primary" type="button">▶ Start Show</button>
+            <button id="nextBtn" type="button">Call Next</button>
+            <button id="repeatBtn" type="button" disabled>🔊 Encore</button>
+            <button id="shabaashBtn" class="btn-gold" type="button">🎉 Shabaash!</button>
+            <button id="resetBtn" class="ml-auto" style="color:var(--red);" type="button">Reset</button>
+          </div>
+
+          <div class="recent-row">
+            <span style="font-size:12px;font-weight:700;color:var(--muted);flex-shrink:0;">Recent:</span>
+            <div id="recentStrip" style="display:flex;gap:6px;align-items:center;">
+              <span style="font-size:12px;color:var(--muted);font-style:italic;">No balls drawn yet</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bollywood DJ Soundboard -->
+      <section class="card">
+        <div class="panel-body">
+          <div style="display:flex;flex-direction:column;gap:11px;">
+            <div class="panel-title">
+              <span>🎧 Bollywood Soundboard</span>
+              <span id="engineBadge" style="font-size:11.5px;color:var(--gold);font-weight:700;">iPhone / Web Audio</span>
+            </div>
+
+            <div class="two-col">
+              <div class="field" id="outputField">
+                <label for="rhythmStyle">Masala Beat</label>
+                <select id="rhythmStyle">
+                  <option value="dhol">🥁 Bhangra Dhol + Shehnai</option>
+                  <option value="nagin">🐍 Shaadi Nagin Dance</option>
+                  <option value="hero">🎺 Filmi Hero Brass</option>
+                  <option value="masala">😂 Comedy Rimshot</option>
+                  <option value="random">🎲 Mix All Beats!</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="voicePace">Host Energy</label>
+                <select id="voicePace">
+                  <option value="hype">🎉 Shaadi MC Hype</option>
+                  <option value="filmi">🎬 Filmi Dramatic</option>
+                  <option value="rapid">⚡ Rapid Fire</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="macOutputRow" class="field hidden">
+              <label for="audioOutput">Audio Output</label>
+              <select id="audioOutput">
+                <option value="mac">🔊 Mac Speakers (Native Rishi + Dhol)</option>
+                <option value="browser">🌐 Browser Audio</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="volumeSlider">
+                <span>Beat Volume</span>
+                <span id="volumeValue" style="color:var(--gold);">90%</span>
+              </label>
+              <input id="volumeSlider" type="range" min="0" max="100" step="5" value="90" />
+            </div>
+
+            <div class="field">
+              <label for="speedSlider">
+                <span>Pause Between Calls</span>
+                <span id="speedValue" style="color:var(--gold);">4.5s</span>
+              </label>
+              <input id="speedSlider" type="range" min="1.5" max="12" step="0.5" value="4.5" />
+            </div>
+
+            <div class="toggle-grid">
+              <label class="toggle-box">
+                <span>Beats</span>
+                <input id="beatsToggle" type="checkbox" checked />
+              </label>
+              <label class="toggle-box">
+                <span>Voice</span>
+                <input id="voiceToggle" type="checkbox" checked />
+              </label>
+              <label class="toggle-box">
+                <span>Digits</span>
+                <input id="digitsToggle" type="checkbox" checked />
+              </label>
+            </div>
+
+            <div class="field">
+              <label for="voiceSelect">Caller Voice (Indian English auto-selected)</label>
+              <select id="voiceSelect">
+                <option value="">🇮🇳 Auto Best Voice (en-IN first)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="sound-check-bar">
+              <span id="audioStatusHint">Tap Sound Check to unlock iPhone audio!</span>
+              <button id="testSoundBtn" class="btn-sm btn-gold" type="button">🔊 Sound Check</button>
+            </div>
+            <div class="ios-tip">
+              📱 <strong>iPhone tip:</strong> Make sure the physical Silent switch on the side of your iPhone is OFF and volume is turned up.
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Ticket Claim Verifier -->
+    <section id="verifyPanel" class="card verify-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <strong style="font-size:14px;">🎟️ Filmi Claim Verifier</strong>
+          <div style="font-size:12px;color:var(--muted);">Type ticket numbers (comma or space separated) to verify Jaldi Five, Lines, or Full House!</div>
+        </div>
+        <button id="closeVerifyBtn" class="btn-sm" type="button">Close</button>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <input id="verifyInput" type="text" inputmode="decimal" placeholder="e.g. 7, 11, 21, 50, 70" />
+        <button id="verifyClearBtn" class="btn-sm" type="button">Clear</button>
+      </div>
+      <div id="verifyResults" class="verify-results"></div>
+    </section>
+
+    <!-- Full 1-90 Master Board -->
+    <section class="card board-card">
+      <div class="board-header">
+        <div>
+          <strong style="font-size:15px;">🎞️ Master Board (1–90)</strong>
+          <span style="font-size:12px;color:var(--muted);margin-left:6px;">Tap any called number for an encore!</span>
+        </div>
+        <div class="legend">
+          <span><i class="swatch" style="background:var(--crimson);border:1px solid var(--gold);"></i> Latest</span>
+          <span><i class="swatch" style="background:var(--gold-soft);border:1px solid var(--gold);"></i> Called</span>
+          <span><i class="swatch" style="background:var(--surface-2);border:1px solid var(--border);"></i> Left</span>
+        </div>
+      </div>
+      <div id="masterBoard" class="board-grid"></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =========================================================================
+    // 1. 90 HILARIOUS RHYTHMIC BOLLYWOOD TAMBOLA CALLS (1–90)
+    // =========================================================================
+    const CALLS = {
+      1:  { emoji: "🕺", tag: "Hero Entry", rhyme: "Ek number hero, slow-motion entry kamaal, number one!" },
+      2:  { emoji: "💃", tag: "Filmi Jodi", rhyme: "Do anjaane, dil ke deewane, number two!" },
+      3:  { emoji: "🎓", tag: "3 Idiots", rhyme: "Three Idiots bolo, All Izz Well with glee, number three!" },
+      4:  { emoji: "🥳", tag: "Party Anthem", rhyme: "Chaar botal party, dance floor pe roar, number four!" },
+      5:  { emoji: "🙌", tag: "Govinda Groove", rhyme: "Govinda style high-five, keep the party alive, number five!" },
+      6:  { emoji: "🏏", tag: "Lagaan Hit", rhyme: "Chhakka maara Lagaan style, classic Bollywood tricks, number six!" },
+      7:  { emoji: "🌊", tag: "Retro Dance", rhyme: "Saat samundar paar, main tere peeche aa gaya from heaven, number seven!" },
+      8:  { emoji: "🚂", tag: "DDLJ Train", rhyme: "Aath baj gaye, Raj aur Simran don't be late, number eight!" },
+      9:  { emoji: "🏃", tag: "Filmi Chase", rhyme: "Nau do gyarah hone se pehle, feeling filmi fine, number nine!" },
+      10: { emoji: "💘", tag: "Dus Bahaane", rhyme: "Dus bahaane karke le gaye dil, count to ten, number ten!" },
+      11: { emoji: "🕶️", tag: "Don Classic", rhyme: "Gyarah mulkon ki police Don ko dhoondh rahi hai, eleven!" },
+      12: { emoji: "👻", tag: "Bhoot Bangla", rhyme: "Baarah baje Bhoot Bangla, ring the filmi bell, twelve!" },
+      13: { emoji: "🌟", tag: "Hero Swag", rhyme: "Main tera hero idhar hai, shining on the screen, thirteen!" },
+      14: { emoji: "🌙", tag: "Golden Era", rhyme: "Chaudhvin ka chaand ho, romance on the screen, fourteen!" },
+      15: { emoji: "🇮🇳", tag: "Deshbhakti", rhyme: "Pandrah August vibes, patriotic filmi scene, fifteen!" },
+      16: { emoji: "🌹", tag: "Evergreen", rhyme: "Solah baras ki baali umar ko salaam, sixteen!" },
+      17: { emoji: "😈", tag: "Villain Alert", rhyme: "Satrah pe khatra, Amrish Puri enters the scene, seventeen!" },
+      18: { emoji: "🎸", tag: "College Rom-Com", rhyme: "Athaarah saal ka hero, campus romance on screen, eighteen!" },
+      19: { emoji: "👯", tag: "Twin Masala", rhyme: "Unnees bees ka farq, Judwaa drama queen, nineteen!" },
+      20: { emoji: "🕯️", tag: "Suspense Hit", rhyme: "Bees saal baad, thriller twists aplenty, twenty!" },
+      21: { emoji: "💰", tag: "Hera Pheri", rhyme: "Ikkees din mein paisa double, Raju ka plan, twenty-one!" },
+      22: { emoji: "🤣", tag: "Comedy Gold", rhyme: "Do aur do paanch, Amitabh comedy deluxe, twenty-two!" },
+      23: { emoji: "🕶️", tag: "Radhe Style", rhyme: "Tere Naam hairstyle, dance with Salman and me, twenty-three!" },
+      24: { emoji: "🍿", tag: "Non-Stop Show", rhyme: "Chaubees ghante Bollywood masala, houseful roar, twenty-four!" },
+      25: { emoji: "🥈", tag: "Silver Jubilee", rhyme: "Silver jubilee superhit, box office hooray, twenty-five!" },
+      26: { emoji: "🕵️", tag: "Special 26", rhyme: "Special Chhabbees heist, Akshay Kumar tricks, twenty-six!" },
+      27: { emoji: "💒", tag: "KJo Shaadi", rhyme: "Sattais nakshatra, Karan Johar wedding from heaven, twenty-seven!" },
+      28: { emoji: "🎬", tag: "Director Cut", rhyme: "Athaais retakes later, director shouts don't wait, twenty-eight!" },
+      29: { emoji: "🥟", tag: "Interval Rush", rhyme: "Untees pe interval, samosa popcorn line, twenty-nine!" },
+      30: { emoji: "🎩", tag: "Tees Maar Khan", rhyme: "Tees Maar Khan, full filmy flirty thirty, thirty!" },
+      31: { emoji: "🪩", tag: "Disco Deewane", rhyme: "Ikattees December party, Disco Deewane run, thirty-one!" },
+      32: { emoji: "😁", tag: "Rajpal Laugh", rhyme: "Battees daant dikhake smile, Chup Chup Ke crew, thirty-two!" },
+      33: { emoji: "🤪", tag: "Golmaal Chaos", rhyme: "Teen tigada kaam bigada, Golmaal comedy, thirty-three!" },
+      34: { emoji: "🧣", tag: "Yash Chopra", rhyme: "Chautees baar heroine ka dupatta uda, ask for more, thirty-four!" },
+      35: { emoji: "🎞️", tag: "35mm Cinema", rhyme: "Paintees MM cinema reel, keeping Bollywood alive, thirty-five!" },
+      36: { emoji: "💍", tag: "Shaadi Mix", rhyme: "Chhattees gun mil gaye, Big Fat Shaadi mix, thirty-six!" },
+      37: { emoji: "🏰", tag: "Secret Den", rhyme: "Saintees saal purana villain, hiding near heaven, thirty-seven!" },
+      38: { emoji: "💪", tag: "Sunny Deol", rhyme: "Dhai kilo ka haath, handpump ukhaad ke shake, thirty-eight!" },
+      39: { emoji: "💃", tag: "Kajra Re", rhyme: "Untaalees dance steps, Kajra Re right in line, thirty-nine!" },
+      40: { emoji: "🕌", tag: "Alibaba Beat", rhyme: "Chaalees chor aur Alibaba, naughty filmy forty, forty!" },
+      41: { emoji: "🎟️", tag: "First Day Show", rhyme: "Iktaalees crore opening, blockbuster number one, forty-one!" },
+      42: { emoji: "👽", tag: "Koi Mil Gaya", rhyme: "Jaadoo bole dhoop, Koi Mil Gaya calls you, forty-two!" },
+      43: { emoji: "🎻", tag: "Mandolin Love", rhyme: "Taintaalees baar Senorita, DDLJ pretty please, forty-three!" },
+      44: { emoji: "🚂", tag: "Chaiyya Chaiyya", rhyme: "Chawaalees degrees garmi, Chaiyya Chaiyya train roar, forty-four!" },
+      45: { emoji: "🙌", tag: "Halfway Dance", rhyme: "Paintaalees minute interval, hands up in the air, forty-five!" },
+      46: { emoji: "🕺", tag: "90s Masala", rhyme: "Chhiyaalees background dancers, Govinda's classic tricks, forty-six!" },
+      47: { emoji: "🫡", tag: "Border Anthem", rhyme: "Saintaalees ki azaadi, Sandese Aate Hain sings, forty-seven!" },
+      48: { emoji: "🥁", tag: "Sangeet Night", rhyme: "Adtaalees ghante non-stop sangeet, fling open the gates, forty-eight!" },
+      49: { emoji: "👑", tag: "Mr. India", rhyme: "Unchaas baar Mogambo khush hua, feeling mighty fine, forty-nine!" },
+      50: { emoji: "🤠", tag: "Sholay Legend", rhyme: "Pachaas-pachaas kos door, Gabbar ka shor, fifty!" },
+      51: { emoji: "🧧", tag: "Shagun Lifafa", rhyme: "Ikyaavan rupaye ka shagun, shaadi mein here we come, fifty-one!" },
+      52: { emoji: "🃏", tag: "Race Twist", rhyme: "Baavan patton ka khel, Abbas-Mustan twist right through, fifty-two!" },
+      53: { emoji: "❤️", tag: "Deewaar Line", rhyme: "Tirpan baar Mere Paas Maa Hai, iconic melody, fifty-three!" },
+      54: { emoji: "🚙", tag: "Rohit Shetty", rhyme: "Chauvan cars flying in Rohit Shetty's roar, fifty-four!" },
+      55: { emoji: "⚡", tag: "Jhakaas Vibe", rhyme: "Pachpan mein bhi bachpan, Anil Kapoor jhakaas jive, fifty-five!" },
+      56: { emoji: "🌶️", tag: "Item Remix", rhyme: "Chhappan bhog aur Munni Badnaam remix, fifty-six!" },
+      57: { emoji: "🙏", tag: "Baburao Gold", rhyme: "Sattaavan baar Utha le re baba, Paresh Rawal heaven, fifty-seven!" },
+      58: { emoji: "🥊", tag: "Climax Fight", rhyme: "Athaavan minute climax fight, hero makes villain wait, fifty-eight!" },
+      59: { emoji: "😢", tag: "Amar Prem", rhyme: "Unsath baar Pushpa I hate tears, classic drama line, fifty-nine!" },
+      60: { emoji: "🎤", tag: "Golden Hits", rhyme: "Saath saal ka blockbuster, evergreen sing-along, sixty!" },
+      61: { emoji: "🏜️", tag: "Gabbar Ask", rhyme: "Iksath baar Kitne aadmi the, Sholay fun, sixty-one!" },
+      62: { emoji: "🎈", tag: "Anand Classic", rhyme: "Baasath baar Babu Moshai, zindagi badi honi chahiye, sixty-two!" },
+      63: { emoji: "💁‍♀️", tag: "Jab We Met", rhyme: "Tirsath baar Main apni favourite hoon, Geet's glee, sixty-three!" },
+      64: { emoji: "💃", tag: "Kathak Spin", rhyme: "Chausath kalaaon mein expert, Bollywood dance floor, sixty-four!" },
+      65: { emoji: "🕺", tag: "Disco Legend", rhyme: "Painsath pe bhi disco, Jimmy Jimmy zero tension, sixty-five!" },
+      66: { emoji: "✈️", tag: "SRK Charm", rhyme: "Chhiyaasath baar Bade bade deshon mein, magic trick, sixty-six!" },
+      67: { emoji: "⚖️", tag: "Damini Roar", rhyme: "Sadsath baar Tareekh pe tareekh, courtroom heaven, sixty-seven!" },
+      68: { emoji: "🎩", tag: "Andaz Apna Apna", rhyme: "Adsath baar Crime Master Gogo, pick up the pace, sixty-eight!" },
+      69: { emoji: "🏀", tag: "KKHH Classic", rhyme: "Unhattar baar Kuch Kuch Hota Hai, flip the cup, sixty-nine!" },
+      70: { emoji: "🏑", tag: "Chak De India", rhyme: "Sattar minute hain tumhare paas, Chak De India, seventy!" },
+      71: { emoji: "🏍️", tag: "Dhoom Beat", rhyme: "Ikhattar baar Dhoom Machale, bang on the drum, seventy-one!" },
+      72: { emoji: "🐎", tag: "Baraat Dance", rhyme: "Bahattar ghante baraat dance, no time to lose, seventy-two!" },
+      73: { emoji: "🇪🇸", tag: "ZNMD Roadtrip", rhyme: "Tihattar baar Zindagi Na Milegi Dobara, feel free, seventy-three!" },
+      74: { emoji: "🕴️", tag: "Shahenshah", rhyme: "Chauhattar baar Rishte mein toh hum tumhare baap lagte hain, seventy-four!" },
+      75: { emoji: "💎", tag: "Diamond Hit", rhyme: "Diamond Jubilee blockbuster, seventy-five weeks of glee, seventy-five!" },
+      76: { emoji: "🤫", tag: "Shotgun Style", rhyme: "Chhihattar baar Khamoosh, Shatrughan Sinha kicks, seventy-six!" },
+      77: { emoji: "🛵", tag: "Jai & Veeru", rhyme: "Sattar-saat jodi, Jai aur Veeru twin sticks, seventy-seven!" },
+      78: { emoji: "🕶️", tag: "Don Dialogue", rhyme: "Don ko pakadna mushkil hi nahi, namumkin hai, seventy-eight!" },
+      79: { emoji: "🎵", tag: "Whistle Encore", rhyme: "Unaasi baar All Izz Well, whistle one more time, seventy-nine!" },
+      80: { emoji: "👟", tag: "Filmi Bling", rhyme: "Assi hazaar ke shoes, Bollywood bling in the bank, eighty!" },
+      81: { emoji: "💃", tag: "Dharmendra Line", rhyme: "Basanti in kutton ke samne mat naachna, run, eighty-one!" },
+      82: { emoji: "🕶️", tag: "Dabangg Swag", rhyme: "Thappad se darr nahi lagta sahab, straight on through, eighty-two!" },
+      83: { emoji: "🏆", tag: "83 World Cup", rhyme: "Tiraasi World Cup movie 83, Kapil Dev victory, eighty-three!" },
+      84: { emoji: "🦁", tag: "Singham Roar", rhyme: "Chauraasi baar Aata maajhi satakli, Singham roar, eighty-four!" },
+      85: { emoji: "🕺", tag: "Mithun Fever", rhyme: "Pachaasi pe Disco Dancer, Mithun staying alive, eighty-five!" },
+      86: { emoji: "🔥", tag: "Uri Josh", rhyme: "Chhiyaasi baar How's the Josh, High Sir, kicks, eighty-six!" },
+      87: { emoji: "🤝", tag: "Yeh Dosti", rhyme: "Sattaasi baar Yeh Dosti hum nahi todenge, seven, eighty-seven!" },
+      88: { emoji: "🐍", tag: "Nagin Dance", rhyme: "Two fat ladies doing Nagin dance late, eighty-eight!" },
+      89: { emoji: "🎊", tag: "Climax Twist", rhyme: "Navaasi pe climax twist, confetti in the air, eighty-nine!" },
+      90: { emoji: "🎬", tag: "Om Shanti Om", rhyme: "Picture abhi baaki hai mere dost, FULL HOUSE MIC DROP, ninety!" }
+    };
+
+    const DIGIT_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+    function formatDigitsCall(n) {
+      if (n < 10) return { label: `Single ${n}`, spoken: `Single number ${n}!` };
+      const d1 = Math.floor(n / 10);
+      const d2 = n % 10;
+      return { label: `${d1} • ${d2}`, spoken: `${DIGIT_WORDS[d1]}, ${DIGIT_WORDS[d2]}, number ${n}!` };
+    }
+
+    function createShuffledDeck() {
+      const deck = Array.from({ length: 90 }, (_, i) => i + 1);
+      const buf = new Uint32Array(1);
+      for (let i = deck.length - 1; i > 0; i--) {
+        if (window.crypto && window.crypto.getRandomValues) {
+          window.crypto.getRandomValues(buf);
+          const j = buf[0] % (i + 1);
+          [deck[i], deck[j]] = [deck[j], deck[i]];
+        } else {
+          const j = Math.floor(Math.random() * (i + 1));
+          [deck[i], deck[j]] = [deck[j], deck[i]];
+        }
+      }
+      return deck;
+    }
+
+    // =========================================================================
+    // 2. iPHONE SAFARI + DESKTOP AUDIO ENGINE (Unlocked Web Audio WAV + Speech)
+    // =========================================================================
+    let hasLocalMacServer = false;
+    let isMuted = false;
+    let audioToken = 0;
+
+    // Single shared unlocked AudioContext for iPhone Safari auto-call reliability!
+    let audioCtx = null;
+    let gainNode = null;
+    let activeBufferSource = null;
+    const decodedBuffers = {};
+    const fetchPromises = {};
+    let iosSpeechPrimed = false;
+    let wakeLock = null;
+    let availableVoices = [];
+
+    const BEAT_NAMES = ["dhol", "nagin", "hero", "masala", "shabaash"];
+
+    function getVolume() {
+      return isMuted ? 0 : parseInt(el.volumeSlider.value, 10) / 100;
+    }
+
+    // MUST be called synchronously inside every user tap/click to unlock iOS Safari audio!
+    function unlockIOSAudioSync() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) {
+        if (!audioCtx) {
+          audioCtx = new Ctx();
+          gainNode = audioCtx.createGain();
+          gainNode.gain.setValueAtTime(getVolume(), audioCtx.currentTime);
+          gainNode.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        // Play a 1-sample silent buffer synchronously to permanently unlock iOS Web Audio
+        try {
+          const silentBuf = audioCtx.createBuffer(1, 1, 22050);
+          const src = audioCtx.createBufferSource();
+          src.buffer = silentBuf;
+          src.connect(audioCtx.destination);
+          src.start(0);
+        } catch (_) {}
+      }
+
+      // Prime iOS Safari speechSynthesis on first tap
+      if (!iosSpeechPrimed && "speechSynthesis" in window) {
+        iosSpeechPrimed = true;
+        try {
+          const prime = new SpeechSynthesisUtterance(" ");
+          prime.volume = 0;
+          prime.rate = 2;
+          window.speechSynthesis.speak(prime);
+        } catch (_) {}
+      }
+
+      // Kick off preloading all 5 Bollywood WAV files in background
+      BEAT_NAMES.forEach(preloadBeatBuffer);
+    }
+
+    function preloadBeatBuffer(name) {
+      if (decodedBuffers[name]) return Promise.resolve(decodedBuffers[name]);
+      if (fetchPromises[name]) return fetchPromises[name];
+
+      fetchPromises[name] = fetch(`./sounds/${name}.wav`)
+        .then(r => {
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          return r.arrayBuffer();
+        })
+        .then(arr => {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            audioCtx = new Ctx();
+            gainNode = audioCtx.createGain();
+            gainNode.gain.setValueAtTime(getVolume(), audioCtx.currentTime);
+            gainNode.connect(audioCtx.destination);
+          }
+          // Safari supports both callback and promise decodeAudioData
+          return new Promise((resolve, reject) => {
+            const p = audioCtx.decodeAudioData(arr.slice(0), resolve, reject);
+            if (p && typeof p.then === "function") p.then(resolve).catch(reject);
+          });
+        })
+        .then(decoded => {
+          decodedBuffers[name] = decoded;
+          return decoded;
+        })
+        .catch(() => null);
+
+      return fetchPromises[name];
+    }
+
+    function useMacNativeAudio() {
+      return hasLocalMacServer && el.audioOutput.value === "mac";
+    }
+
+    async function requestWakeLock() {
+      if ("wakeLock" in navigator) {
+        try { wakeLock = await navigator.wakeLock.request("screen"); } catch (_) {}
+      }
+    }
+    function releaseWakeLock() {
+      if (wakeLock) {
+        try { wakeLock.release(); } catch (_) {}
+        wakeLock = null;
+      }
+    }
+
+    // Load Voices (Works on iPhone Safari, Chrome, Desktop!)
+    function populateVoices() {
+      if (useMacNativeAudio()) {
+        el.voiceSelect.innerHTML = [
+          '<option value="Rishi">🇮🇳 Rishi (Indian English)</option>',
+          '<option value="Lekha">🇮🇳 Lekha (Hindi Style)</option>',
+          '<option value="Daniel">🇬🇧 Daniel (British MC)</option>',
+          '<option value="Samantha">🇺🇸 Samantha (Clear)</option>',
+          '<option value="Karen">🇦🇺 Karen (Lively)</option>'
+        ].join("");
+        return;
+      }
+
+      if (!("speechSynthesis" in window)) return;
+      availableVoices = window.speechSynthesis.getVoices() || [];
+      const prev = el.voiceSelect.value;
+      el.voiceSelect.innerHTML = '<option value="">🇮🇳 Auto Best Voice (en-IN first)</option>';
+
+      const sorted = [...availableVoices].sort((a, b) => {
+        const score = (v) => {
+          const lang = (v.lang || "").toLowerCase();
+          const name = (v.name || "").toLowerCase();
+          if (name.includes("rishi")) return 0;
+          if (lang.startsWith("en-in")) return 1;
+          if (lang.startsWith("hi-in")) return 2;
+          if (lang.startsWith("en-gb")) return 3;
+          if (lang.startsWith("en-us")) return 4;
+          if (lang.startsWith("en")) return 5;
+          return 6;
+        };
+        return score(a) - score(b);
+      });
+
+      sorted.forEach(v => {
+        const opt = document.createElement("option");
+        opt.value = v.name;
+        opt.textContent = `${v.name} (${v.lang})`;
+        el.voiceSelect.appendChild(opt);
+      });
+
+      if (prev && sorted.some(v => v.name === prev)) {
+        el.voiceSelect.value = prev;
+      }
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    function pickBrowserVoice() {
+      const selected = el.voiceSelect.value;
+      if (selected) {
+        return availableVoices.find(v => v.name === selected) || null;
+      }
+      const rishi = availableVoices.find(v => (v.name || "").toLowerCase().includes("rishi"));
+      if (rishi) return rishi;
+      const enIn = availableVoices.find(v => (v.lang || "").toLowerCase().startsWith("en-in"));
+      if (enIn) return enIn;
+      const enAny = availableVoices.find(v => (v.lang || "").toLowerCase().startsWith("en"));
+      return enAny || availableVoices[0] || null;
+    }
+
+    async function stopAllAudio() {
+      audioToken++;
+      el.micBadge.classList.remove("show");
+      el.rhythmEq.classList.remove("active");
+      if (activeBufferSource) {
+        try { activeBufferSource.stop(); } catch (_) {}
+        activeBufferSource = null;
+      }
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
+      if (hasLocalMacServer) {
+        try { await fetch("./api/stop", { method: "POST" }); } catch (_) {}
+      }
+    }
+
+    async function playBeat(style) {
+      if (!el.beatsToggle.checked || isMuted) return 0;
+      const vol = getVolume();
+      if (vol <= 0) return 0;
+
+      let beat = style;
+      if (beat === "random") {
+        const list = ["dhol", "nagin", "hero", "masala"];
+        beat = list[Math.floor(Math.random() * list.length)];
+      }
+
+      if (useMacNativeAudio()) {
+        try {
+          await fetch("./api/beat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ style: beat, volume: vol })
+          });
+          return 780;
+        } catch (_) {}
+      }
+
+      // iPhone Safari / Web Audio Buffer playback (works reliably inside auto-call timers!)
+      const buffer = await preloadBeatBuffer(beat);
+      if (buffer && audioCtx && gainNode) {
+        if (audioCtx.state === "suspended") {
+          try { await audioCtx.resume(); } catch (_) {}
+        }
+        if (activeBufferSource) {
+          try { activeBufferSource.stop(); } catch (_) {}
+        }
+        gainNode.gain.setValueAtTime(vol, audioCtx.currentTime);
+        const src = audioCtx.createBufferSource();
+        src.buffer = buffer;
+        src.connect(gainNode);
+        src.start(0);
+        activeBufferSource = src;
+        return Math.min(820, Math.round(buffer.duration * 750));
+      }
+      return 0;
+    }
+
+    function getPaceConfig() {
+      const pace = el.voicePace.value;
+      if (pace === "filmi") return { macRate: 175, webRate: 0.92, pitch: 0.96 };
+      if (pace === "rapid") return { macRate: 215, webRate: 1.12, pitch: 1.08 };
+      return { macRate: 195, webRate: 1.03, pitch: 1.08 };
+    }
+
+    async function speakText(text, myToken) {
+      if (!el.voiceToggle.checked || isMuted || !text) return;
+      if (myToken !== audioToken) return;
+
+      el.micBadge.classList.add("show");
+      const { macRate, webRate, pitch } = getPaceConfig();
+
+      if (useMacNativeAudio()) {
+        try {
+          await fetch("./api/speak", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text, voice: el.voiceSelect.value || "Rishi", rate: macRate })
+          });
+          el.micBadge.classList.remove("show");
+          return;
+        } catch (_) {}
+      }
+
+      if ("speechSynthesis" in window) {
+        await new Promise((resolve) => {
+          let done = false;
+          const finish = () => {
+            if (done) return;
+            done = true;
+            clearTimeout(safetyTimer);
+            el.micBadge.classList.remove("show");
+            resolve();
+          };
+          // Smart duration safety fallback (important on iOS Safari!)
+          const estMs = Math.max(3800, Math.min(8500, text.length * 75 + 1800));
+          const safetyTimer = setTimeout(finish, estMs);
+
+          try {
+            window.speechSynthesis.cancel();
+            setTimeout(() => {
+              if (myToken !== audioToken) return finish();
+              const u = new SpeechSynthesisUtterance(text);
+              u.rate = webRate;
+              u.pitch = pitch;
+              u.volume = Math.max(0.15, getVolume());
+              const voice = pickBrowserVoice();
+              if (voice) {
+                u.voice = voice;
+                u.lang = voice.lang;
+              } else {
+                u.lang = "en-IN";
+              }
+              u.onend = finish;
+              u.onerror = finish;
+              window.speechSynthesis.resume();
+              window.speechSynthesis.speak(u);
+            }, 60);
+          } catch (_) {
+            finish();
+          }
+        });
+      } else {
+        el.micBadge.classList.remove("show");
+      }
+    }
+
+    // =========================================================================
+    // 3. GAME STATE & UI
+    // =========================================================================
+    const state = {
+      deck: createShuffledDeck(),
+      index: 0,
+      calledSet: new Set(),
+      history: [],
+      currentNumber: null,
+      autoRunning: false,
+      nextTimer: null,
+      countdownRaf: null,
+      countdownStart: 0,
+      countdownDuration: 4500,
+      resetArmed: false,
+      resetArmTimer: null
+    };
+
+    const el = {
+      calledCount: document.getElementById("calledCount"),
+      leftCount: document.getElementById("leftCount"),
+      muteQuickBtn: document.getElementById("muteQuickBtn"),
+      statusDot: document.getElementById("statusDot"),
+      statusLabel: document.getElementById("statusLabel"),
+      micBadge: document.getElementById("micBadge"),
+      rhythmEq: document.getElementById("rhythmEq"),
+      ballOuter: document.getElementById("ballOuter"),
+      ballEmoji: document.getElementById("ballEmoji"),
+      ballNumber: document.getElementById("ballNumber"),
+      ballDigits: document.getElementById("ballDigits"),
+      beatTag: document.getElementById("beatTag"),
+      rhymeLine: document.getElementById("rhymeLine"),
+      callSpokenSub: document.getElementById("callSpokenSub"),
+      countdownLabel: document.getElementById("countdownLabel"),
+      progressPct: document.getElementById("progressPct"),
+      countdownBar: document.getElementById("countdownBar"),
+      autoToggleBtn: document.getElementById("autoToggleBtn"),
+      nextBtn: document.getElementById("nextBtn"),
+      repeatBtn: document.getElementById("repeatBtn"),
+      shabaashBtn: document.getElementById("shabaashBtn"),
+      resetBtn: document.getElementById("resetBtn"),
+      recentStrip: document.getElementById("recentStrip"),
+      masterBoard: document.getElementById("masterBoard"),
+      engineBadge: document.getElementById("engineBadge"),
+      macOutputRow: document.getElementById("macOutputRow"),
+      audioOutput: document.getElementById("audioOutput"),
+      rhythmStyle: document.getElementById("rhythmStyle"),
+      volumeSlider: document.getElementById("volumeSlider"),
+      volumeValue: document.getElementById("volumeValue"),
+      speedSlider: document.getElementById("speedSlider"),
+      speedValue: document.getElementById("speedValue"),
+      beatsToggle: document.getElementById("beatsToggle"),
+      voiceToggle: document.getElementById("voiceToggle"),
+      digitsToggle: document.getElementById("digitsToggle"),
+      voiceSelect: document.getElementById("voiceSelect"),
+      voicePace: document.getElementById("voicePace"),
+      audioStatusHint: document.getElementById("audioStatusHint"),
+      testSoundBtn: document.getElementById("testSoundBtn"),
+      toggleVerifyBtn: document.getElementById("toggleVerifyBtn"),
+      verifyPanel: document.getElementById("verifyPanel"),
+      closeVerifyBtn: document.getElementById("closeVerifyBtn"),
+      verifyInput: document.getElementById("verifyInput"),
+      verifyClearBtn: document.getElementById("verifyClearBtn"),
+      verifyResults: document.getElementById("verifyResults"),
+      toast: document.getElementById("toast")
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      el.toast.textContent = msg;
+      el.toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.toast.classList.remove("show"), 2600);
+    }
+
+    const boardCells = {};
+    function buildBoard() {
+      el.masterBoard.innerHTML = "";
+      for (let n = 1; n <= 90; n++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cell";
+        btn.textContent = String(n);
+        btn.addEventListener("click", () => {
+          if (state.calledSet.has(n)) {
+            unlockIOSAudioSync();
+            replayNumber(n);
+          }
+        });
+        el.masterBoard.appendChild(btn);
+        boardCells[n] = btn;
+      }
+    }
+
+    function updateBoard() {
+      for (let n = 1; n <= 90; n++) {
+        const c = boardCells[n];
+        if (n === state.currentNumber) {
+          c.className = "cell latest";
+          c.title = `Latest #${n}: ${CALLS[n].rhyme}`;
+        } else if (state.calledSet.has(n)) {
+          c.className = "cell called";
+          c.title = `Called #${n} — Tap for encore`;
+        } else {
+          c.className = "cell";
+          c.title = `#${n} (remaining)`;
+        }
+      }
+    }
+
+    function updateCounters() {
+      const called = state.history.length;
+      el.calledCount.textContent = String(called);
+      el.leftCount.textContent = String(90 - called);
+      el.repeatBtn.disabled = state.currentNumber === null;
+      el.nextBtn.disabled = called >= 90;
+
+      if (called === 0) {
+        el.recentStrip.innerHTML = '<span style="font-size:12px;color:var(--muted);font-style:italic;">No balls drawn yet</span>';
+      } else {
+        el.recentStrip.innerHTML = "";
+        state.history.slice(-10).reverse().forEach((n, idx) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = idx === 0 ? "recent-chip latest" : "recent-chip";
+          b.textContent = String(n);
+          b.title = CALLS[n].rhyme;
+          b.addEventListener("click", () => {
+            unlockIOSAudioSync();
+            replayNumber(n);
+          });
+          el.recentStrip.appendChild(b);
+        });
+      }
+      renderVerification();
+    }
+
+    function renderStage(num, isReplay = false) {
+      const info = CALLS[num];
+      const digits = formatDigitsCall(num);
+      el.ballOuter.classList.remove("pop");
+      void el.ballOuter.offsetWidth;
+      el.ballOuter.classList.add("pop");
+
+      el.ballEmoji.textContent = info.emoji;
+      el.ballNumber.textContent = String(num);
+      el.ballDigits.textContent = digits.label;
+      el.beatTag.textContent = `${isReplay ? "🔁 Encore • " : "🎬 "}${info.tag}`;
+      el.rhymeLine.textContent = info.rhyme;
+      el.callSpokenSub.textContent = `Ball #${state.history.indexOf(num) + 1} of 90 • "${digits.spoken}"`;
+    }
+
+    function stopCountdown() {
+      clearTimeout(state.nextTimer);
+      state.nextTimer = null;
+      if (state.countdownRaf) cancelAnimationFrame(state.countdownRaf);
+      state.countdownRaf = null;
+      el.countdownBar.style.width = "0%";
+      el.progressPct.textContent = "0%";
+    }
+
+    function startCountdown() {
+      stopCountdown();
+      if (!state.autoRunning) return;
+      if (state.index >= 90) { finishGame(); return; }
+
+      const sec = parseFloat(el.speedSlider.value);
+      state.countdownDuration = sec * 1000;
+      state.countdownStart = performance.now();
+
+      const tick = (now) => {
+        if (!state.autoRunning) return;
+        const elapsed = now - state.countdownStart;
+        const pct = Math.min(100, (elapsed / state.countdownDuration) * 100);
+        const rem = Math.max(0, (state.countdownDuration - elapsed) / 1000);
+        el.countdownBar.style.width = `${pct.toFixed(1)}%`;
+        el.progressPct.textContent = `${Math.round(pct)}%`;
+        el.countdownLabel.textContent = `Next Bollywood call in ${rem.toFixed(1)}s...`;
+        if (elapsed < state.countdownDuration) {
+          state.countdownRaf = requestAnimationFrame(tick);
+        }
+      };
+      state.countdownRaf = requestAnimationFrame(tick);
+
+      state.nextTimer = setTimeout(() => {
+        if (state.autoRunning) callNextNumber();
+      }, state.countdownDuration);
+    }
+
+    function updateStatusUI() {
+      if (state.index >= 90) {
+        el.statusDot.className = "dot live";
+        el.statusLabel.textContent = "House Full — All 90 Called!";
+        el.autoToggleBtn.textContent = "🏆 Show Complete";
+        el.autoToggleBtn.disabled = true;
+        return;
+      }
+      el.autoToggleBtn.disabled = false;
+      if (state.autoRunning) {
+        el.statusDot.className = "dot live";
+        el.statusLabel.textContent = "Live Bollywood Show";
+        el.autoToggleBtn.textContent = "⏸ Pause Show";
+      } else {
+        el.statusDot.className = "dot";
+        el.statusLabel.textContent = state.history.length > 0 ? "Interval (Paused)" : "Curtain Up — Ready!";
+        el.autoToggleBtn.textContent = state.history.length > 0 ? "▶ Resume Show" : "▶ Start Show";
+        el.countdownLabel.textContent = "Auto-call paused";
+      }
+    }
+
+    async function finishGame() {
+      state.autoRunning = false;
+      releaseWakeLock();
+      stopCountdown();
+      updateStatusUI();
+      const myToken = ++audioToken;
+      el.rhythmEq.classList.add("active");
+      const waitMs = await playBeat("shabaash");
+      if (waitMs > 0) await new Promise(r => setTimeout(r, waitMs));
+      await speakText("House full! All ninety Bollywood numbers have been called! Shabaash!", myToken);
+      el.rhythmEq.classList.remove("active");
+      el.countdownLabel.textContent = "All 90 unique numbers called! Tap Reset for the sequel.";
+      el.countdownBar.style.width = "100%";
+      el.progressPct.textContent = "100%";
+      showToast("🏆 House Full! All 90 unique Bollywood numbers called!");
+    }
+
+    async function performCallAudio(num) {
+      const myToken = ++audioToken;
+      const info = CALLS[num];
+      const digits = formatDigitsCall(num);
+      const speechLine = el.digitsToggle.checked ? `${info.rhyme} ${digits.spoken}` : info.rhyme;
+
+      el.rhythmEq.classList.add("active");
+      const beatWait = await playBeat(el.rhythmStyle.value);
+      if (beatWait > 0 && el.beatsToggle.checked && !isMuted) {
+        await new Promise(r => setTimeout(r, beatWait));
+      }
+      if (myToken !== audioToken) return;
+      await speakText(speechLine, myToken);
+      if (myToken === audioToken) el.rhythmEq.classList.remove("active");
+    }
+
+    async function callNextNumber() {
+      if (state.index >= 90) { finishGame(); return; }
+      stopCountdown();
+
+      const num = state.deck[state.index++];
+      state.currentNumber = num;
+      state.calledSet.add(num);
+      state.history.push(num);
+
+      renderStage(num, false);
+      updateBoard();
+      updateCounters();
+      el.countdownLabel.textContent = `Calling #${num} with Bollywood rhythm...`;
+
+      await performCallAudio(num);
+
+      if (state.currentNumber !== num) return;
+      if (state.index >= 90) {
+        finishGame();
+      } else if (state.autoRunning) {
+        startCountdown();
+      } else {
+        el.countdownLabel.textContent = "Auto-call paused";
+      }
+    }
+
+    async function replayNumber(num) {
+      const wasAuto = state.autoRunning;
+      if (wasAuto) stopCountdown();
+      renderStage(num, true);
+      showToast(`🔊 Encore #${num}: ${CALLS[num].rhyme}`);
+      await performCallAudio(num);
+      if (wasAuto && state.autoRunning && state.index < 90) startCountdown();
+    }
+
+    function toggleAutoCall() {
+      if (state.index >= 90) return;
+      unlockIOSAudioSync();
+      if (state.autoRunning) {
+        state.autoRunning = false;
+        releaseWakeLock();
+        stopCountdown();
+        stopAllAudio();
+        updateStatusUI();
+      } else {
+        state.autoRunning = true;
+        requestWakeLock();
+        updateStatusUI();
+        callNextNumber();
+      }
+    }
+
+    async function resetGame() {
+      if (state.history.length > 0 && !state.resetArmed) {
+        state.resetArmed = true;
+        el.resetBtn.textContent = "Confirm?";
+        showToast("Tap Reset again within 3s for a fresh 1–90 shuffle!");
+        clearTimeout(state.resetArmTimer);
+        state.resetArmTimer = setTimeout(() => {
+          state.resetArmed = false;
+          el.resetBtn.textContent = "Reset";
+        }, 3000);
+        return;
+      }
+
+      clearTimeout(state.resetArmTimer);
+      state.resetArmed = false;
+      el.resetBtn.textContent = "Reset";
+
+      state.autoRunning = false;
+      releaseWakeLock();
+      stopCountdown();
+      await stopAllAudio();
+
+      state.deck = createShuffledDeck();
+      state.index = 0;
+      state.calledSet.clear();
+      state.history = [];
+      state.currentNumber = null;
+
+      el.ballEmoji.textContent = "🎥";
+      el.ballNumber.textContent = "--";
+      el.ballDigits.textContent = "1 to 90";
+      el.beatTag.textContent = "🌟 Sequel Ready";
+      el.rhymeLine.innerHTML = 'Tap <span style="color:var(--gold)">Start Show</span> to launch the next Bollywood Tambola round!';
+      el.callSpokenSub.textContent = "Crypto Fisher–Yates shuffle of 1–90 loaded — zero repeats guaranteed.";
+
+      updateBoard();
+      updateCounters();
+      updateStatusUI();
+      showToast("🎬 Fresh 1–90 Bollywood deck shuffled!");
+    }
+
+    // Ticket Verifier
+    let lastValidSig = "";
+    function renderVerification() {
+      const raw = el.verifyInput.value.trim();
+      if (!raw) { el.verifyResults.innerHTML = ""; lastValidSig = ""; return; }
+      const nums = [...new Set(
+        raw.split(/[\s,;]+/).map(x => parseInt(x, 10)).filter(n => !Number.isNaN(n) && n >= 1 && n <= 90)
+      )];
+      if (!nums.length) {
+        el.verifyResults.innerHTML = '<span style="color:var(--muted);">Enter valid numbers between 1 and 90.</span>';
+        return;
+      }
+      let matched = 0;
+      el.verifyResults.innerHTML = "";
+      nums.forEach(n => {
+        const ok = state.calledSet.has(n);
+        if (ok) matched++;
+        const sp = document.createElement("span");
+        sp.className = ok ? "v-badge v-ok" : "v-badge v-no";
+        sp.textContent = `${ok ? "✓" : "✗"} ${n}`;
+        el.verifyResults.appendChild(sp);
+      });
+      const summary = document.createElement("strong");
+      summary.style.marginLeft = "auto";
+      summary.style.color = matched === nums.length ? "var(--green)" : "var(--muted)";
+      summary.textContent = matched === nums.length
+        ? `🏆 SUPERHIT CLAIM (${matched}/${nums.length} called!)`
+        : `${matched}/${nums.length} called so far`;
+      el.verifyResults.appendChild(summary);
+
+      const sig = nums.join(",");
+      if (matched === nums.length && nums.length >= 5 && sig !== lastValidSig) {
+        lastValidSig = sig;
+        unlockIOSAudioSync();
+        playBeat("shabaash");
+      }
+    }
+
+    function updateMuteUI() {
+      const mutedNow = isMuted || parseInt(el.volumeSlider.value, 10) === 0;
+      el.muteQuickBtn.textContent = mutedNow ? "🔇 Muted" : "🔊 Sound ON";
+      el.muteQuickBtn.className = mutedNow ? "btn-sm btn-sound-off" : "btn-sm btn-sound-on";
+    }
+
+    // Event Listeners
+    el.autoToggleBtn.addEventListener("click", toggleAutoCall);
+    el.nextBtn.addEventListener("click", () => {
+      unlockIOSAudioSync();
+      stopCountdown();
+      callNextNumber();
+    });
+    el.repeatBtn.addEventListener("click", () => {
+      if (state.currentNumber !== null) {
+        unlockIOSAudioSync();
+        replayNumber(state.currentNumber);
+      }
+    });
+    el.resetBtn.addEventListener("click", resetGame);
+
+    el.shabaashBtn.addEventListener("click", async () => {
+      unlockIOSAudioSync();
+      const myToken = ++audioToken;
+      el.rhythmEq.classList.add("active");
+      showToast("🎉 Shabaash! Blockbuster Winner Fanfare!");
+      const waitMs = await playBeat("shabaash");
+      if (waitMs > 0) await new Promise(r => setTimeout(r, waitMs));
+      await speakText("Shabaash! Kya baat hai! Blockbuster winner!", myToken);
+      if (myToken === audioToken) el.rhythmEq.classList.remove("active");
+    });
+
+    el.testSoundBtn.addEventListener("click", async () => {
+      unlockIOSAudioSync();
+      if (isMuted) { isMuted = false; updateMuteUI(); }
+      const myToken = ++audioToken;
+      el.rhythmEq.classList.add("active");
+      el.audioStatusHint.textContent = "🔊 Audio unlocked! Playing Dhol & voice...";
+      showToast("🥁 Playing Bollywood beat & voice check!");
+      const waitMs = await playBeat(el.rhythmStyle.value);
+      if (waitMs > 0) await new Promise(r => setTimeout(r, waitMs));
+      await speakText("Lights, camera, Tambola! Welcome to Bollywood Masala Housie!", myToken);
+      if (myToken === audioToken) {
+        el.rhythmEq.classList.remove("active");
+        el.audioStatusHint.textContent = "✅ Sound unlocked & ready to roll!";
+      }
+    });
+
+    el.muteQuickBtn.addEventListener("click", () => {
+      isMuted = !isMuted;
+      if (isMuted) stopAllAudio();
+      else unlockIOSAudioSync();
+      updateMuteUI();
+    });
+
+    el.volumeSlider.addEventListener("input", () => {
+      el.volumeValue.textContent = `${el.volumeSlider.value}%`;
+      if (parseInt(el.volumeSlider.value, 10) > 0 && isMuted) isMuted = false;
+      if (gainNode && audioCtx) {
+        gainNode.gain.setValueAtTime(getVolume(), audioCtx.currentTime);
+      }
+      updateMuteUI();
+    });
+
+    el.speedSlider.addEventListener("input", () => {
+      el.speedValue.textContent = `${parseFloat(el.speedSlider.value).toFixed(1)}s`;
+    });
+
+    el.audioOutput.addEventListener("change", () => {
+      populateVoices();
+      el.audioStatusHint.textContent = useMacNativeAudio()
+        ? "Playing on Mac Speakers (Native Rishi + Dhol WAV)"
+        : "Playing in Browser / iPhone Web Audio";
+    });
+
+    el.toggleVerifyBtn.addEventListener("click", () => {
+      el.verifyPanel.classList.toggle("open");
+      if (el.verifyPanel.classList.contains("open")) el.verifyInput.focus();
+    });
+    el.closeVerifyBtn.addEventListener("click", () => el.verifyPanel.classList.remove("open"));
+    el.verifyInput.addEventListener("input", renderVerification);
+    el.verifyClearBtn.addEventListener("click", () => { el.verifyInput.value = ""; renderVerification(); });
+
+    document.addEventListener("keydown", (e) => {
+      if (["INPUT", "SELECT", "TEXTAREA"].includes(e.target.tagName)) return;
+      if (e.code === "Space") { e.preventDefault(); toggleAutoCall(); }
+      else if (e.key === "n" || e.key === "N" || e.key === "Enter") { e.preventDefault(); unlockIOSAudioSync(); callNextNumber(); }
+      else if ((e.key === "r" || e.key === "R") && state.currentNumber !== null) { e.preventDefault(); unlockIOSAudioSync(); replayNumber(state.currentNumber); }
+    });
+
+    // Detect if running on local macOS server (localhost) vs GitHub Pages (static/iPhone)
+    async function detectEnvironment() {
+      const isLocal = location.hostname === "127.0.0.1" || location.hostname === "localhost";
+      if (isLocal) {
+        try {
+          const res = await fetch("./api/health");
+          const data = await res.json();
+          if (data && data.ok && data.nativeMacAudio) {
+            hasLocalMacServer = true;
+            el.macOutputRow.classList.remove("hidden");
+            el.engineBadge.textContent = "Mac Native + Web";
+            el.audioStatusHint.textContent = "Ready on Mac Speakers (Rishi + Dhol WAV)";
+          }
+        } catch (_) {}
+      }
+      populateVoices();
+    }
+
+    buildBoard();
+    updateBoard();
+    updateCounters();
+    updateStatusUI();
+    updateMuteUI();
+    detectEnvironment();
+  </script>
+</body>
+</html>
