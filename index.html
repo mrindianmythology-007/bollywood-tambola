@@ -468,22 +468,22 @@
 
     .gender-seg {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
     }
     .gender-btn {
       min-height: 40px;
-      padding: 8px 10px;
+      padding: 7px 6px;
       border-radius: 10px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 4px;
     }
     .gender-btn.active {
       background: var(--gold-soft);
@@ -790,18 +790,19 @@
             <div class="field">
               <label>
                 <span>🇮🇳 Indian Accent Voice</span>
-                <span id="activeVoiceName" style="color:var(--gold);">Auto</span>
+                <span id="activeVoiceName" style="color:var(--gold);">Auto Hero/Heroine</span>
               </label>
-              <div class="gender-seg" role="group" aria-label="Indian voice gender">
-                <button id="genderMaleBtn" class="gender-btn active" type="button">👨 Indian Male</button>
-                <button id="genderFemaleBtn" class="gender-btn" type="button">👩 Indian Female</button>
+              <div class="gender-seg" role="group" aria-label="Indian voice gender mode">
+                <button id="genderAutoBtn" class="gender-btn active" type="button">🎭 Auto</button>
+                <button id="genderMaleBtn" class="gender-btn" type="button">👨 Male</button>
+                <button id="genderFemaleBtn" class="gender-btn" type="button">👩 Female</button>
               </div>
             </div>
 
             <div class="field">
               <label for="voiceSelect">Specific Voice (Optional)</label>
               <select id="voiceSelect">
-                <option value="">🇮🇳 Auto Indian Accent (Follows Male/Female)</option>
+                <option value="">🇮🇳 Auto Indian Accent (Hero/Heroine)</option>
               </select>
             </div>
           </div>
@@ -858,99 +859,121 @@
 
   <script>
     // =========================================================================
-    // 1. 90 HILARIOUS RHYTHMIC BOLLYWOOD TAMBOLA CALLS (1–90)
+    // 1. BOLLYWOOD ACTOR DELIVERY PERSONAS + 90 HERO & HEROINE CALLS (1–90)
     // =========================================================================
+    const PERSONAS = {
+      dharmendra: { label: "Dharmendra Style", rate: 0.78, pitch: 0.82, pause: 480 },
+      amitabh:    { label: "Amitabh Baritone", rate: 0.78, pitch: 0.72, pause: 480 },
+      gabbar:     { label: "Gabbar Drawl",     rate: 0.75, pitch: 0.74, pause: 520 },
+      mogambo:    { label: "Amrish Puri Boom", rate: 0.73, pitch: 0.68, pause: 560 },
+      sunny:      { label: "Sunny Deol Roar",  rate: 0.96, pitch: 0.84, pause: 260 },
+      srk:        { label: "Shah Rukh Charm",  rate: 0.87, pitch: 0.94, pause: 420 },
+      salman:     { label: "Salman Swag",      rate: 0.86, pitch: 0.86, pause: 380 },
+      baburao:    { label: "Baburao Comedy",   rate: 1.14, pitch: 1.15, pause: 240 },
+      govinda:    { label: "Govinda Hype",     rate: 1.11, pitch: 1.05, pause: 220 },
+      gogo:       { label: "Crime Master Gogo",rate: 0.97, pitch: 1.08, pause: 320 },
+      hero:       { label: "Filmi Hero",       rate: 0.93, pitch: 0.90, pause: 320 },
+      geet:       { label: "Kareena (Geet)",   rate: 1.15, pitch: 1.16, pause: 200 },
+      basanti:    { label: "Hema (Basanti)",   rate: 1.16, pitch: 1.15, pause: 220 },
+      deepika:    { label: "Deepika Dramatic", rate: 0.82, pitch: 1.02, pause: 460 },
+      kajol:      { label: "Kajol Expressive", rate: 1.05, pitch: 1.10, pause: 300 },
+      madhuri:    { label: "Madhuri Classic",  rate: 1.02, pitch: 1.12, pause: 280 },
+      vidya:      { label: "Vidya Bold",       rate: 0.87, pitch: 1.04, pause: 380 },
+      rekha:      { label: "Rekha Poetic",     rate: 0.82, pitch: 0.98, pause: 420 },
+      heroine:    { label: "Bollywood Diva",   rate: 1.00, pitch: 1.08, pause: 280 }
+    };
+
     const CALLS = {
-      1:  { emoji: "🕺", tag: "Hero Entry", rhyme: "Ek number hero, slow-motion entry kamaal, number one!" },
-      2:  { emoji: "💃", tag: "Filmi Jodi", rhyme: "Do anjaane, dil ke deewane, number two!" },
-      3:  { emoji: "🎓", tag: "3 Idiots", rhyme: "Three Idiots bolo, All Izz Well with glee, number three!" },
-      4:  { emoji: "🥳", tag: "Party Anthem", rhyme: "Chaar botal party, dance floor pe roar, number four!" },
-      5:  { emoji: "🙌", tag: "Govinda Groove", rhyme: "Govinda style high-five, keep the party alive, number five!" },
-      6:  { emoji: "🏏", tag: "Lagaan Hit", rhyme: "Chhakka maara Lagaan style, classic Bollywood tricks, number six!" },
-      7:  { emoji: "🌊", tag: "Retro Dance", rhyme: "Saat samundar paar, main tere peeche aa gaya from heaven, number seven!" },
-      8:  { emoji: "🚂", tag: "DDLJ Train", rhyme: "Aath baj gaye, Raj aur Simran don't be late, number eight!" },
-      9:  { emoji: "🏃", tag: "Filmi Chase", rhyme: "Nau do gyarah hone se pehle, feeling filmi fine, number nine!" },
-      10: { emoji: "💘", tag: "Dus Bahaane", rhyme: "Dus bahaane karke le gaye dil, count to ten, number ten!" },
-      11: { emoji: "🕶️", tag: "Don Classic", rhyme: "Gyarah mulkon ki police Don ko dhoondh rahi hai, eleven!" },
-      12: { emoji: "👻", tag: "Bhoot Bangla", rhyme: "Baarah baje Bhoot Bangla, ring the filmi bell, twelve!" },
-      13: { emoji: "🌟", tag: "Hero Swag", rhyme: "Main tera hero idhar hai, shining on the screen, thirteen!" },
-      14: { emoji: "🌙", tag: "Golden Era", rhyme: "Chaudhvin ka chaand ho, romance on the screen, fourteen!" },
-      15: { emoji: "🇮🇳", tag: "Deshbhakti", rhyme: "Pandrah August vibes, patriotic filmi scene, fifteen!" },
-      16: { emoji: "🌹", tag: "Evergreen", rhyme: "Solah baras ki baali umar ko salaam, sixteen!" },
-      17: { emoji: "😈", tag: "Villain Alert", rhyme: "Satrah pe khatra, Amrish Puri enters the scene, seventeen!" },
-      18: { emoji: "🎸", tag: "College Rom-Com", rhyme: "Athaarah saal ka hero, campus romance on screen, eighteen!" },
-      19: { emoji: "👯", tag: "Twin Masala", rhyme: "Unnees bees ka farq, Judwaa drama queen, nineteen!" },
-      20: { emoji: "🕯️", tag: "Suspense Hit", rhyme: "Bees saal baad, thriller twists aplenty, twenty!" },
-      21: { emoji: "💰", tag: "Hera Pheri", rhyme: "Ikkees din mein paisa double, Raju ka plan, twenty-one!" },
-      22: { emoji: "🤣", tag: "Comedy Gold", rhyme: "Do aur do paanch, Amitabh comedy deluxe, twenty-two!" },
-      23: { emoji: "🕶️", tag: "Radhe Style", rhyme: "Tere Naam hairstyle, dance with Salman and me, twenty-three!" },
-      24: { emoji: "🍿", tag: "Non-Stop Show", rhyme: "Chaubees ghante Bollywood masala, houseful roar, twenty-four!" },
-      25: { emoji: "🥈", tag: "Silver Jubilee", rhyme: "Silver jubilee superhit, box office hooray, twenty-five!" },
-      26: { emoji: "🕵️", tag: "Special 26", rhyme: "Special Chhabbees heist, Akshay Kumar tricks, twenty-six!" },
-      27: { emoji: "💒", tag: "KJo Shaadi", rhyme: "Sattais nakshatra, Karan Johar wedding from heaven, twenty-seven!" },
-      28: { emoji: "🎬", tag: "Director Cut", rhyme: "Athaais retakes later, director shouts don't wait, twenty-eight!" },
-      29: { emoji: "🥟", tag: "Interval Rush", rhyme: "Untees pe interval, samosa popcorn line, twenty-nine!" },
-      30: { emoji: "🎩", tag: "Tees Maar Khan", rhyme: "Tees Maar Khan, full filmy flirty thirty, thirty!" },
-      31: { emoji: "🪩", tag: "Disco Deewane", rhyme: "Ikattees December party, Disco Deewane run, thirty-one!" },
-      32: { emoji: "😁", tag: "Rajpal Laugh", rhyme: "Battees daant dikhake smile, Chup Chup Ke crew, thirty-two!" },
-      33: { emoji: "🤪", tag: "Golmaal Chaos", rhyme: "Teen tigada kaam bigada, Golmaal comedy, thirty-three!" },
-      34: { emoji: "🧣", tag: "Yash Chopra", rhyme: "Chautees baar heroine ka dupatta uda, ask for more, thirty-four!" },
-      35: { emoji: "🎞️", tag: "35mm Cinema", rhyme: "Paintees MM cinema reel, keeping Bollywood alive, thirty-five!" },
-      36: { emoji: "💍", tag: "Shaadi Mix", rhyme: "Chhattees gun mil gaye, Big Fat Shaadi mix, thirty-six!" },
-      37: { emoji: "🏰", tag: "Secret Den", rhyme: "Saintees saal purana villain, hiding near heaven, thirty-seven!" },
-      38: { emoji: "💪", tag: "Sunny Deol", rhyme: "Dhai kilo ka haath, handpump ukhaad ke shake, thirty-eight!" },
-      39: { emoji: "💃", tag: "Kajra Re", rhyme: "Untaalees dance steps, Kajra Re right in line, thirty-nine!" },
-      40: { emoji: "🕌", tag: "Alibaba Beat", rhyme: "Chaalees chor aur Alibaba, naughty filmy forty, forty!" },
-      41: { emoji: "🎟️", tag: "First Day Show", rhyme: "Iktaalees crore opening, blockbuster number one, forty-one!" },
-      42: { emoji: "👽", tag: "Koi Mil Gaya", rhyme: "Jaadoo bole dhoop, Koi Mil Gaya calls you, forty-two!" },
-      43: { emoji: "🎻", tag: "Mandolin Love", rhyme: "Taintaalees baar Senorita, DDLJ pretty please, forty-three!" },
-      44: { emoji: "🚂", tag: "Chaiyya Chaiyya", rhyme: "Chawaalees degrees garmi, Chaiyya Chaiyya train roar, forty-four!" },
-      45: { emoji: "🙌", tag: "Halfway Dance", rhyme: "Paintaalees minute interval, hands up in the air, forty-five!" },
-      46: { emoji: "🕺", tag: "90s Masala", rhyme: "Chhiyaalees background dancers, Govinda's classic tricks, forty-six!" },
-      47: { emoji: "🫡", tag: "Border Anthem", rhyme: "Saintaalees ki azaadi, Sandese Aate Hain sings, forty-seven!" },
-      48: { emoji: "🥁", tag: "Sangeet Night", rhyme: "Adtaalees ghante non-stop sangeet, fling open the gates, forty-eight!" },
-      49: { emoji: "👑", tag: "Mr. India", rhyme: "Unchaas baar Mogambo khush hua, feeling mighty fine, forty-nine!" },
-      50: { emoji: "🤠", tag: "Sholay Legend", rhyme: "Pachaas-pachaas kos door, Gabbar ka shor, fifty!" },
-      51: { emoji: "🧧", tag: "Shagun Lifafa", rhyme: "Ikyaavan rupaye ka shagun, shaadi mein here we come, fifty-one!" },
-      52: { emoji: "🃏", tag: "Race Twist", rhyme: "Baavan patton ka khel, Abbas-Mustan twist right through, fifty-two!" },
-      53: { emoji: "❤️", tag: "Deewaar Line", rhyme: "Tirpan baar Mere Paas Maa Hai, iconic melody, fifty-three!" },
-      54: { emoji: "🚙", tag: "Rohit Shetty", rhyme: "Chauvan cars flying in Rohit Shetty's roar, fifty-four!" },
-      55: { emoji: "⚡", tag: "Jhakaas Vibe", rhyme: "Pachpan mein bhi bachpan, Anil Kapoor jhakaas jive, fifty-five!" },
-      56: { emoji: "🌶️", tag: "Item Remix", rhyme: "Chhappan bhog aur Munni Badnaam remix, fifty-six!" },
-      57: { emoji: "🙏", tag: "Baburao Gold", rhyme: "Sattaavan baar Utha le re baba, Paresh Rawal heaven, fifty-seven!" },
-      58: { emoji: "🥊", tag: "Climax Fight", rhyme: "Athaavan minute climax fight, hero makes villain wait, fifty-eight!" },
-      59: { emoji: "😢", tag: "Amar Prem", rhyme: "Unsath baar Pushpa I hate tears, classic drama line, fifty-nine!" },
-      60: { emoji: "🎤", tag: "Golden Hits", rhyme: "Saath saal ka blockbuster, evergreen sing-along, sixty!" },
-      61: { emoji: "🏜️", tag: "Gabbar Ask", rhyme: "Iksath baar Kitne aadmi the, Sholay fun, sixty-one!" },
-      62: { emoji: "🎈", tag: "Anand Classic", rhyme: "Baasath baar Babu Moshai, zindagi badi honi chahiye, sixty-two!" },
-      63: { emoji: "💁‍♀️", tag: "Jab We Met", rhyme: "Tirsath baar Main apni favourite hoon, Geet's glee, sixty-three!" },
-      64: { emoji: "💃", tag: "Kathak Spin", rhyme: "Chausath kalaaon mein expert, Bollywood dance floor, sixty-four!" },
-      65: { emoji: "🕺", tag: "Disco Legend", rhyme: "Painsath pe bhi disco, Jimmy Jimmy zero tension, sixty-five!" },
-      66: { emoji: "✈️", tag: "SRK Charm", rhyme: "Chhiyaasath baar Bade bade deshon mein, magic trick, sixty-six!" },
-      67: { emoji: "⚖️", tag: "Damini Roar", rhyme: "Sadsath baar Tareekh pe tareekh, courtroom heaven, sixty-seven!" },
-      68: { emoji: "🎩", tag: "Andaz Apna Apna", rhyme: "Adsath baar Crime Master Gogo, pick up the pace, sixty-eight!" },
-      69: { emoji: "🏀", tag: "KKHH Classic", rhyme: "Unhattar baar Kuch Kuch Hota Hai, flip the cup, sixty-nine!" },
-      70: { emoji: "🏑", tag: "Chak De India", rhyme: "Sattar minute hain tumhare paas, Chak De India, seventy!" },
-      71: { emoji: "🏍️", tag: "Dhoom Beat", rhyme: "Ikhattar baar Dhoom Machale, bang on the drum, seventy-one!" },
-      72: { emoji: "🐎", tag: "Baraat Dance", rhyme: "Bahattar ghante baraat dance, no time to lose, seventy-two!" },
-      73: { emoji: "🇪🇸", tag: "ZNMD Roadtrip", rhyme: "Tihattar baar Zindagi Na Milegi Dobara, feel free, seventy-three!" },
-      74: { emoji: "🕴️", tag: "Shahenshah", rhyme: "Chauhattar baar Rishte mein toh hum tumhare baap lagte hain, seventy-four!" },
-      75: { emoji: "💎", tag: "Diamond Hit", rhyme: "Diamond Jubilee blockbuster, seventy-five weeks of glee, seventy-five!" },
-      76: { emoji: "🤫", tag: "Shotgun Style", rhyme: "Chhihattar baar Khamoosh, Shatrughan Sinha kicks, seventy-six!" },
-      77: { emoji: "🛵", tag: "Jai & Veeru", rhyme: "Sattar-saat jodi, Jai aur Veeru twin sticks, seventy-seven!" },
-      78: { emoji: "🕶️", tag: "Don Dialogue", rhyme: "Don ko pakadna mushkil hi nahi, namumkin hai, seventy-eight!" },
-      79: { emoji: "🎵", tag: "Whistle Encore", rhyme: "Unaasi baar All Izz Well, whistle one more time, seventy-nine!" },
-      80: { emoji: "👟", tag: "Filmi Bling", rhyme: "Assi hazaar ke shoes, Bollywood bling in the bank, eighty!" },
-      81: { emoji: "💃", tag: "Dharmendra Line", rhyme: "Basanti in kutton ke samne mat naachna, run, eighty-one!" },
-      82: { emoji: "🕶️", tag: "Dabangg Swag", rhyme: "Thappad se darr nahi lagta sahab, straight on through, eighty-two!" },
-      83: { emoji: "🏆", tag: "83 World Cup", rhyme: "Tiraasi World Cup movie 83, Kapil Dev victory, eighty-three!" },
-      84: { emoji: "🦁", tag: "Singham Roar", rhyme: "Chauraasi baar Aata maajhi satakli, Singham roar, eighty-four!" },
-      85: { emoji: "🕺", tag: "Mithun Fever", rhyme: "Pachaasi pe Disco Dancer, Mithun staying alive, eighty-five!" },
-      86: { emoji: "🔥", tag: "Uri Josh", rhyme: "Chhiyaasi baar How's the Josh, High Sir, kicks, eighty-six!" },
-      87: { emoji: "🤝", tag: "Yeh Dosti", rhyme: "Sattaasi baar Yeh Dosti hum nahi todenge, seven, eighty-seven!" },
-      88: { emoji: "🐍", tag: "Nagin Dance", rhyme: "Two fat ladies doing Nagin dance late, eighty-eight!" },
-      89: { emoji: "🎊", tag: "Climax Twist", rhyme: "Navaasi pe climax twist, confetti in the air, eighty-nine!" },
-      90: { emoji: "🎬", tag: "Om Shanti Om", rhyme: "Picture abhi baaki hai mere dost, FULL HOUSE MIC DROP, ninety!" }
+      1:  { emoji: "🕺", tag: "Hero Entry", gender: "male", persona: "srk", rhyme: "Ek number hero... slow-motion entry kamaal... number one!", lines: ["Ek number hero...", "slow-motion entry kamaal!", "Number one!"] },
+      2:  { emoji: "💃", tag: "Madhuri • Tezaab", gender: "female", persona: "madhuri", rhyme: "Ek, do, teen! Dil mera le gaya screen — number two!", lines: ["Ek... do... teen!", "Dil mera le gaya screen!", "Number two!"] },
+      3:  { emoji: "🎓", tag: "Aamir • 3 Idiots", gender: "male", persona: "hero", rhyme: "Three Idiots bolo... Aal Izz Well! Number three!", lines: ["Three Idiots bolo...", "Aal Izz Well!", "Number three!"] },
+      4:  { emoji: "🥳", tag: "Party Anthem", gender: "male", persona: "govinda", rhyme: "Chaar botal party, dance floor pe roar — number four!" },
+      5:  { emoji: "🙌", tag: "Govinda Groove", gender: "male", persona: "govinda", rhyme: "Govinda style high-five! Keep the party alive — number five!" },
+      6:  { emoji: "🏏", tag: "Aamir • Lagaan", gender: "male", persona: "hero", rhyme: "Chhakka maara Lagaan style... jeet hamari hai! Number six!", lines: ["Chhakka maara Lagaan style...", "jeet hamari hai!", "Number six!"] },
+      7:  { emoji: "🌊", tag: "Divya Bharti • Vishwatma", gender: "female", persona: "heroine", rhyme: "Saat samundar paar... main tere peeche peeche aa gayi — number seven!", lines: ["Saat samundar paar...", "main tere peeche peeche aa gayi!", "Number seven!"] },
+      8:  { emoji: "🚂", tag: "Kajol • DDLJ Train", gender: "female", persona: "kajol", rhyme: "Aath baj gaye! Raj, mera haath mat chhodna — number eight!", lines: ["Aath baj gaye!", "Raj... mera haath mat chhodna!", "Number eight!"] },
+      9:  { emoji: "🏃", tag: "Filmi Chase", gender: "male", persona: "govinda", rhyme: "Nau do gyarah hone se pehle... pakdo number nine!" },
+      10: { emoji: "💘", tag: "Dus Bahaane", gender: "female", persona: "heroine", rhyme: "Dus bahaane karke... le gaye dil! Number ten!", lines: ["Dus bahaane karke...", "le gaye dil!", "Number ten!"] },
+      11: { emoji: "🕶️", tag: "Amitabh / SRK • Don", gender: "male", persona: "amitabh", rhyme: "Gyarah mulkon ki police... Don ko dhoondh rahi hai — eleven!", lines: ["Gyarah mulkon ki police...", "Don ko dhoondh rahi hai!", "Eleven!"] },
+      12: { emoji: "👻", tag: "Vidya • Bhool Bhulaiyaa", gender: "female", persona: "vidya", rhyme: "Baarah baje... Aami Je Tomar! Ring the bell — twelve!", lines: ["Baarah baje...", "Aami Je Tomar!", "Twelve!"] },
+      13: { emoji: "🌟", tag: "Varun • Hero Swag", gender: "male", persona: "govinda", rhyme: "Main tera hero idhar hai! Shining on the screen — thirteen!" },
+      14: { emoji: "🌙", tag: "Rekha • Golden Era", gender: "female", persona: "rekha", rhyme: "Chaudhvin ka chaand ho... ya aaftaab ho — fourteen!", lines: ["Chaudhvin ka chaand ho...", "ya aaftaab ho!", "Fourteen!"] },
+      15: { emoji: "🇮🇳", tag: "Deshbhakti", gender: "male", persona: "hero", rhyme: "Pandrah August vibes... Jai Hind on the screen — fifteen!" },
+      16: { emoji: "🌹", tag: "Sridevi • Evergreen", gender: "female", persona: "madhuri", rhyme: "Solah baras ki... baali umar ko salaam — sixteen!", lines: ["Solah baras ki...", "baali umar ko salaam!", "Sixteen!"] },
+      17: { emoji: "😈", tag: "Amrish Puri • Villain", gender: "male", persona: "mogambo", rhyme: "Satrah pe khatra... villain ki entry hai — seventeen!", lines: ["Satrah pe khatra...", "villain ki entry hai!", "Seventeen!"] },
+      18: { emoji: "🎸", tag: "College Rom-Com", gender: "male", persona: "srk", rhyme: "Athaarah saal ka hero... pehla pyaar on screen — eighteen!" },
+      19: { emoji: "👯", tag: "Kareena • Poo Drama", gender: "female", persona: "geet", rhyme: "Unnees bees ka farq... Kaun hai jisne dobara mud ke mujhe nahi dekha — nineteen!", lines: ["Kaun hai jisne...", "dobara mud ke mujhe nahi dekha?!", "Nineteen!"] },
+      20: { emoji: "🕯️", tag: "Suspense Hit", gender: "male", persona: "amitabh", rhyme: "Bees saal baad... inteqaam ka waqt aa gaya — twenty!", lines: ["Bees saal baad...", "inteqaam ka waqt aa gaya!", "Twenty!"] },
+      21: { emoji: "💰", tag: "Akshay • Hera Pheri", gender: "male", persona: "baburao", rhyme: "Ikkees din mein paisa double! Raju ka zor-daar plan — twenty-one!", lines: ["Ikkees din mein...", "paisa double!", "Twenty-one!"] },
+      22: { emoji: "🤣", tag: "Amitabh • Comedy Gold", gender: "male", persona: "amitabh", rhyme: "Do aur do paanch... comedy deluxe — twenty-two!" },
+      23: { emoji: "🕶️", tag: "Salman • Tere Naam", gender: "male", persona: "salman", rhyme: "Tere Naam swag... Radhe bhaiya on the floor — twenty-three!" },
+      24: { emoji: "🍿", tag: "Non-Stop Masala", gender: "female", persona: "heroine", rhyme: "Chaubees ghante Bollywood masala... houseful roar — twenty-four!" },
+      25: { emoji: "🥈", tag: "Silver Jubilee", gender: "male", persona: "hero", rhyme: "Silver jubilee superhit! Box office hooray — twenty-five!" },
+      26: { emoji: "🕵️", tag: "Akshay • Special 26", gender: "male", persona: "hero", rhyme: "Special Chhabbees raid! Asli police ya nakli tricks — twenty-six!" },
+      27: { emoji: "💒", tag: "Alia • KJo Shaadi", gender: "female", persona: "geet", rhyme: "Sattais nakshatra... grand Karan Johar shaadi from heaven — twenty-seven!" },
+      28: { emoji: "🎬", tag: "Director Cut", gender: "male", persona: "gogo", rhyme: "Athaais retakes ho gaye! Director bole pack-up don't wait — twenty-eight!" },
+      29: { emoji: "🥟", tag: "Interval Rush", gender: "female", persona: "heroine", rhyme: "Untees pe interval... garam samosa popcorn line — twenty-nine!" },
+      30: { emoji: "🎩", tag: "Tees Maar Khan", gender: "male", persona: "govinda", rhyme: "Tees Maar Khan... full filmy flirty thirty — thirty!" },
+      31: { emoji: "🪩", tag: "Alia • Disco Deewane", gender: "female", persona: "heroine", rhyme: "Ikattees December party... Disco Deewane run — thirty-one!" },
+      32: { emoji: "😁", tag: "Rajpal Yadav Laugh", gender: "male", persona: "baburao", rhyme: "Battees daant dikhake smile! Chup Chup Ke comedy crew — thirty-two!" },
+      33: { emoji: "🤪", tag: "Golmaal Chaos", gender: "male", persona: "govinda", rhyme: "Teen tigada kaam bigada! Golmaal comedy — thirty-three!" },
+      34: { emoji: "🐎", tag: "Hema Malini • Basanti", gender: "female", persona: "basanti", rhyme: "Chal Dhanno! Aaj teri Basanti ki izzat ka sawaal hai — thirty-four!", lines: ["Yoon ki mujhe zyada bolne ki aadat nahi!", "Chal Dhanno!", "Aaj teri Basanti ki izzat ka sawaal hai!", "Thirty-four!"] },
+      35: { emoji: "🎞️", tag: "Vidya Balan • Dirty Picture", gender: "female", persona: "vidya", rhyme: "Entertainment... Entertainment... aur Entertainment! — thirty-five!", lines: ["Filmein sirf teen cheezon se chalti hain...", "Entertainment!", "Entertainment!", "aur Entertainment!", "Thirty-five!"] },
+      36: { emoji: "💍", tag: "Shaadi Mix", gender: "female", persona: "madhuri", rhyme: "Chhattees gun mil gaye... Big Fat Shaadi mix — thirty-six!" },
+      37: { emoji: "🏰", tag: "Ranjeet • Villain Den", gender: "male", persona: "mogambo", rhyme: "Saintees saal purana villain... hiding in his secret den — thirty-seven!" },
+      38: { emoji: "💪", tag: "Sunny Deol • Damini", gender: "male", persona: "sunny", rhyme: "Yeh dhai kilo ka haath jab kisi pe padta hai... toh aadmi uthta nahi, uth jaata hai — thirty-eight!", lines: ["Yeh dhai kilo ka haath...", "jab kisi pe padta hai...", "toh aadmi uthta nahi, uth jaata hai!", "Thirty-eight!"] },
+      39: { emoji: "💃", tag: "Aishwarya • Kajra Re", gender: "female", persona: "madhuri", rhyme: "Kajra Re... Kajra Re... tere kaare kaare naina — thirty-nine!", lines: ["Kajra Re...", "Kajra Re...", "tere kaare kaare naina!", "Thirty-nine!"] },
+      40: { emoji: "🕌", tag: "Alibaba Beat", gender: "male", persona: "hero", rhyme: "Chaalees chor aur Alibaba... naughty filmy forty — forty!" },
+      41: { emoji: "🎟️", tag: "First Day First Show", gender: "male", persona: "govinda", rhyme: "Iktaalees crore opening! Blockbuster number one — forty-one!" },
+      42: { emoji: "👽", tag: "Hrithik • Koi Mil Gaya", gender: "male", persona: "baburao", rhyme: "Dhoop! Jaadoo bole dhoop! Koi Mil Gaya calls you — forty-two!", lines: ["Dhoop!", "Jaadoo bole dhoop!", "Forty-two!"] },
+      43: { emoji: "🎻", tag: "Kajol • DDLJ Romance", gender: "female", persona: "kajol", rhyme: "Ja Simran ja? Nahi Bauji, main Raj ke bina nahi jee sakti — forty-three!", lines: ["Bauji...", "main Raj ke bina nahi jee sakti!", "Forty-three!"] },
+      44: { emoji: "🚂", tag: "SRK • Chaiyya Chaiyya", gender: "male", persona: "srk", rhyme: "Chal Chaiyya Chaiyya... train ke upar dance roar — forty-four!" },
+      45: { emoji: "🙌", tag: "Halfway Dance", gender: "female", persona: "heroine", rhyme: "Paintaalees minute interval... hands up in the air — forty-five!" },
+      46: { emoji: "🕺", tag: "Govinda • 90s Masala", gender: "male", persona: "govinda", rhyme: "Chhiyaalees background dancers... Govinda's classic tricks — forty-six!" },
+      47: { emoji: "🫡", tag: "Sunny Deol • Border", gender: "male", persona: "sunny", rhyme: "Saintaalees ki azaadi... Sandese Aate Hain sings — forty-seven!" },
+      48: { emoji: "🥁", tag: "Sangeet Night", gender: "female", persona: "madhuri", rhyme: "Adtaalees ghante non-stop sangeet... open the gates — forty-eight!" },
+      49: { emoji: "👑", tag: "Amrish Puri • Mr. India", gender: "male", persona: "mogambo", rhyme: "Mogambo... khush hua! — forty-nine!", lines: ["Mogambo...", "khush hua!", "Forty-nine!"] },
+      50: { emoji: "🤠", tag: "Amjad Khan • Gabbar", gender: "male", persona: "gabbar", rhyme: "Pachaas-pachaas kos door jab bachcha rota hai... toh maa kehti hai so ja, warna Gabbar aa jayega — fifty!", lines: ["Pachaas-pachaas kos door...", "jab bachcha rota hai...", "toh maa kehti hai so ja... warna Gabbar aa jayega!", "Fifty!"] },
+      51: { emoji: "🧧", tag: "Shagun Lifafa", gender: "female", persona: "heroine", rhyme: "Ikyaavan rupaye ka shagun... shaadi mein here we come — fifty-one!" },
+      52: { emoji: "🃏", tag: "Saif • Race Twist", gender: "male", persona: "hero", rhyme: "Baavan patton ka khel... Race twist right through — fifty-two!" },
+      53: { emoji: "❤️", tag: "Shashi Kapoor • Deewaar", gender: "male", persona: "amitabh", rhyme: "Aaj mere paas bangla hai, gaadi hai... tumhare paas kya hai? Mere paas Maa hai! — fifty-three!", lines: ["Tumhare paas kya hai?", "Mere paas...", "Maa hai!", "Fifty-three!"] },
+      54: { emoji: "🚙", tag: "Rohit Shetty Action", gender: "male", persona: "sunny", rhyme: "Chauvan cars udti hui... Rohit Shetty style roar — fifty-four!" },
+      55: { emoji: "⚡", tag: "Anil Kapoor • Jhakaas", gender: "male", persona: "govinda", rhyme: "Pachpan mein bhi bachpan... ekdum Jhakaas! — fifty-five!", lines: ["Pachpan mein bhi bachpan...", "ekdum Jhakaas!", "Fifty-five!"] },
+      56: { emoji: "🌶️", tag: "Malaika • Munni Badnaam", gender: "female", persona: "heroine", rhyme: "Munni badnaam hui... darling tere liye! — fifty-six!", lines: ["Munni badnaam hui...", "darling tere liye!", "Fifty-six!"] },
+      57: { emoji: "🙏", tag: "Paresh Rawal • Baburao", gender: "male", persona: "baburao", rhyme: "Utha le re baba! Mere ko nahi re, in dono ko utha le! — fifty-seven!", lines: ["Utha le re baba!", "Utha le! Mere ko nahi re, in dono ko utha le!", "Fifty-seven!"] },
+      58: { emoji: "🥊", tag: "Climax Fight", gender: "male", persona: "sunny", rhyme: "Athaavan minute climax fight... hero makes villain wait — fifty-eight!" },
+      59: { emoji: "😢", tag: "Rajesh Khanna • Amar Prem", gender: "male", persona: "srk", rhyme: "Pushpa... I hate tears! — fifty-nine!", lines: ["Pushpa...", "I hate tears!", "Fifty-nine!"] },
+      60: { emoji: "🎤", tag: "Lata & Kishore Hits", gender: "female", persona: "rekha", rhyme: "Saath saal ke evergreen hits... sab milke sing along — sixty!" },
+      61: { emoji: "🏜️", tag: "Amjad Khan • Gabbar", gender: "male", persona: "gabbar", rhyme: "Arrey oh Sambha... kitne aadmi the?! — sixty-one!", lines: ["Arrey oh Sambha...", "kitne...", "aadmi the?!", "Sixty-one!"] },
+      62: { emoji: "🎈", tag: "Rajesh Khanna • Anand", gender: "male", persona: "srk", rhyme: "Babu Moshai... zindagi badi honi chahiye, lambi nahi! — sixty-two!", lines: ["Babu Moshai...", "zindagi badi honi chahiye...", "lambi nahi!", "Sixty-two!"] },
+      63: { emoji: "💁‍♀️", tag: "Kareena • Geet (Jab We Met)", gender: "female", persona: "geet", rhyme: "Dekho... main apni favourite hoon! — sixty-three!", lines: ["Dekho na...", "main apni favourite hoon!", "Sixty-three!"] },
+      64: { emoji: "🌺", tag: "Deepika • Om Shanti Om", gender: "female", persona: "deepika", rhyme: "Ek chutki sindoor ki keemat... tum kya jaano Ramesh Babu! — sixty-four!", lines: ["Ek chutki sindoor ki keemat...", "tum kya jaano Ramesh Babu!", "Sixty-four!"] },
+      65: { emoji: "🕺", tag: "Mithun • Disco Dancer", gender: "male", persona: "govinda", rhyme: "Jimmy Jimmy Jimmy... aaja aaja aaja — sixty-five!", lines: ["Jimmy Jimmy Jimmy...", "aaja aaja aaja!", "Sixty-five!"] },
+      66: { emoji: "✈️", tag: "Shah Rukh • DDLJ", gender: "male", persona: "srk", rhyme: "Bade bade deshon mein... aisi chhoti chhoti baatein hoti rehti hain, Senorita! — sixty-six!", lines: ["Bade bade deshon mein...", "aisi chhoti chhoti baatein hoti rehti hain...", "Senorita!", "Sixty-six!"] },
+      67: { emoji: "⚖️", tag: "Sunny Deol • Damini", gender: "male", persona: "sunny", rhyme: "Tareekh pe tareekh! Tareekh pe tareekh! Insaaf nahi mila my lord! — sixty-seven!", lines: ["Tareekh pe tareekh!", "Tareekh pe tareekh!", "Tareekh pe tareekh milti rahi hai my lord!", "Sixty-seven!"] },
+      68: { emoji: "🎩", tag: "Shakti Kapoor • Gogo", gender: "male", persona: "gogo", rhyme: "Aaya hoon... kuch toh lekar jaunga! Crime Master Gogo! — sixty-eight!", lines: ["Aaya hoon...", "kuch toh lekar jaunga!", "Crime Master Gogo!", "Sixty-eight!"] },
+      69: { emoji: "🏀", tag: "Kajol • Kuch Kuch Hota Hai", gender: "female", persona: "kajol", rhyme: "Rahul is a cheater! Kuch Kuch Hota Hai, tum nahi samjhoge! — sixty-nine!", lines: ["Rahul is a cheater!", "Kuch Kuch Hota Hai... tum nahi samjhoge!", "Sixty-nine!"] },
+      70: { emoji: "🏑", tag: "Shah Rukh • Chak De India", gender: "male", persona: "srk", rhyme: "Sattar minute! Sattar minute hain tumhare paas! — seventy!", lines: ["Sattar minute...", "sattar minute hain tumhare paas!", "Chak De India!", "Seventy!"] },
+      71: { emoji: "🏍️", tag: "Dhoom Machale", gender: "female", persona: "heroine", rhyme: "Dhoom machale... dhoom machale dhoom! — seventy-one!", lines: ["Dhoom machale...", "dhoom machale dhoom!", "Seventy-one!"] },
+      72: { emoji: "💃", tag: "Kangana • Queen", gender: "female", persona: "geet", rhyme: "Mera toh itna life kharab ho gaya... chal London Thumakda! — seventy-two!", lines: ["Oye hoye!", "London Thumakda!", "Seventy-two!"] },
+      73: { emoji: "🇪🇸", tag: "Katrina • ZNMD", gender: "female", persona: "heroine", rhyme: "Insaan ko dibbe mein tab hona chahiye jab woh mar chuka ho — Zindagi Na Milegi Dobara! — seventy-three!" },
+      74: { emoji: "🕴️", tag: "Amitabh • Shahenshah", gender: "male", persona: "amitabh", rhyme: "Rishte mein toh hum tumhare baap lagte hain... naam hai Shahenshah! — seventy-four!", lines: ["Rishte mein toh hum tumhare baap lagte hain...", "naam hai...", "Shahenshah!", "Seventy-four!"] },
+      75: { emoji: "💎", tag: "Sridevi • Hawa Hawai", gender: "female", persona: "madhuri", rhyme: "Kehte hain mujhko Hawa Hawai! Diamond Jubilee — seventy-five!", lines: ["Kehte hain mujhko...", "Hawa Hawai!", "Seventy-five!"] },
+      76: { emoji: "🤫", tag: "Shatrughan Sinha", gender: "male", persona: "amitabh", rhyme: "Khaaa... moosh! Shatrughan Sinha style — seventy-six!", lines: ["Khaaa...", "moosh!", "Seventy-six!"] },
+      77: { emoji: "🛵", tag: "Jai & Veeru • Sholay", gender: "male", persona: "dharmendra", rhyme: "Sattar-saat jodi! Jai aur Veeru twin sticks — seventy-seven!" },
+      78: { emoji: "🕶️", tag: "SRK • Don", gender: "male", persona: "srk", rhyme: "Don ko pakadna mushkil hi nahi... namumkin hai! — seventy-eight!", lines: ["Don ko pakadna mushkil hi nahi...", "namumkin hai!", "Seventy-eight!"] },
+      79: { emoji: "🎵", tag: "Rekha • Umrao Jaan", gender: "female", persona: "rekha", rhyme: "In aankhon ki masti ke... mastaane hazaaron hain — seventy-nine!", lines: ["In aankhon ki masti ke...", "mastaane hazaaron hain!", "Seventy-nine!"] },
+      80: { emoji: "👟", tag: "Filmi Bling", gender: "male", persona: "salman", rhyme: "Assi hazaar ke shoes! Bollywood bling in the bank — eighty!" },
+      81: { emoji: "🔥", tag: "Dharmendra • Sholay", gender: "male", persona: "dharmendra", rhyme: "Basanti! In kutton ke saamne... mat naachna! — eighty-one!", lines: ["Basanti!", "In kutton ke saamne...", "mat naachna!", "Eighty-one!"] },
+      82: { emoji: "🕶️", tag: "Sonakshi • Dabangg", gender: "female", persona: "deepika", rhyme: "Thappad se darr nahi lagta sahab... pyaar se lagta hai! — eighty-two!", lines: ["Thappad se darr nahi lagta sahab...", "pyaar se lagta hai!", "Eighty-two!"] },
+      83: { emoji: "🏆", tag: "Ranveer • 83 World Cup", gender: "male", persona: "hero", rhyme: "Tiraasi World Cup! Hum jeet gaye — eighty-three!", lines: ["Tiraasi World Cup!", "Kapil Dev... hum jeet gaye!", "Eighty-three!"] },
+      84: { emoji: "🦁", tag: "Ajay Devgn • Singham", gender: "male", persona: "sunny", rhyme: "Aata maajhi... satakli! Singham roar — eighty-four!", lines: ["Aata maajhi...", "satakli!", "Eighty-four!"] },
+      85: { emoji: "🕺", tag: "Mithun • Disco Fever", gender: "male", persona: "govinda", rhyme: "I am a Disco Dancer! Staying alive — eighty-five!" },
+      86: { emoji: "🔥", tag: "Vicky Kaushal • Uri", gender: "male", persona: "sunny", rhyme: "How's the josh?! High sir! — eighty-six!", lines: ["How's the josh?!", "High sir!", "Eighty-six!"] },
+      87: { emoji: "🤝", tag: "Sholay Anthem", gender: "male", persona: "dharmendra", rhyme: "Yeh dosti... hum nahi todenge! — eighty-seven!", lines: ["Yeh dosti...", "hum nahi todenge!", "Eighty-seven!"] },
+      88: { emoji: "🐍", tag: "Sridevi • Nagina Dance", gender: "female", persona: "madhuri", rhyme: "Main teri dushman, dushman tu mera — Nagin dance late — eighty-eight!", lines: ["Main teri dushman...", "dushman tu mera!", "Eighty-eight!"] },
+      89: { emoji: "🎊", tag: "Alia • Rocky Rani", gender: "female", persona: "geet", rhyme: "Navaasi pe climax twist! What Jhumka confetti in the air — eighty-nine!" },
+      90: { emoji: "🎬", tag: "Shah Rukh • Om Shanti Om", gender: "male", persona: "srk", rhyme: "Picture abhi baaki hai... mere dost! FULL HOUSE MIC DROP — ninety!", lines: ["Picture abhi baaki hai...", "mere dost!", "Full house... ninety!"] }
     };
 
     const DIGIT_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
@@ -1132,10 +1155,17 @@
     }
 
     // Load Voices (Works on iPhone Safari, Chrome, Desktop!)
-    let selectedGender = "male";
+    // genderMode: "auto" (hero->male, heroine->female), "male", or "female"
+    let genderMode = "auto";
 
     const INDIAN_MALE_RE = /\b(rishi|ravi|prabhat|madhur|neel|arjun|hemant|amit|male)\b|in-in-x-en[cd]/i;
     const INDIAN_FEMALE_RE = /\b(isha|veena|sangeeta|lekha|kiyara|heera|neerja|swara|priya|aditi|kalpana|female)\b|in-in-x-en[ae]/i;
+
+    function resolveEffectiveGender(dialogueGender) {
+      if (genderMode === "male") return "male";
+      if (genderMode === "female") return "female";
+      return dialogueGender === "female" ? "female" : "male";
+    }
 
     function isIndianVoice(v) {
       const lang = (v.lang || "").toLowerCase().replace("_", "-");
@@ -1150,7 +1180,8 @@
       );
     }
 
-    function pickIndianVoiceConfig() {
+    function pickIndianVoiceConfig(effectiveGender) {
+      const targetGender = effectiveGender === "female" ? "female" : "male";
       if ("speechSynthesis" in window) {
         const latest = window.speechSynthesis.getVoices() || [];
         if (latest.length > 0) availableVoices = latest;
@@ -1159,11 +1190,11 @@
       const manual = el.voiceSelect.value;
       if (manual) {
         const found = availableVoices.find(v => v.name === manual);
-        if (found) return { voice: found, lang: found.lang || "en-IN", pitchMult: 1.0 };
+        if (found) return { voice: found, lang: found.lang || "en-IN", pitchMult: 1.0, gender: targetGender };
       }
 
       const indianVoices = availableVoices.filter(isIndianVoice);
-      const wantFemale = selectedGender === "female";
+      const wantFemale = targetGender === "female";
 
       const rankVoice = (v) => {
         const lang = (v.lang || "").toLowerCase().replace("_", "-");
@@ -1195,24 +1226,38 @@
         const matchedGender = wantFemale ? INDIAN_FEMALE_RE.test(name) : INDIAN_MALE_RE.test(name);
         // If device only has one Indian voice installed, subtly tune pitch for the chosen gender
         const pitchMult = matchedGender ? 1.0 : (wantFemale ? 1.22 : 0.84);
-        return { voice: best, lang: best.lang || "en-IN", pitchMult };
+        return { voice: best, lang: best.lang || "en-IN", pitchMult, gender: targetGender };
       }
 
       // No explicit Indian voice listed yet: request en-IN accent with gender-tuned pitch
-      return { voice: null, lang: "en-IN", pitchMult: wantFemale ? 1.18 : 0.86 };
+      return { voice: null, lang: "en-IN", pitchMult: wantFemale ? 1.18 : 0.86, gender: targetGender };
     }
 
     function updateActiveVoiceBadge() {
+      if (genderMode === "auto" && !el.voiceSelect.value) {
+        if (useMacNativeAudio()) {
+          el.activeVoiceName.textContent = "Auto (Rishi 👨 / Lekha 👩)";
+        } else {
+          const mCfg = pickIndianVoiceConfig("male");
+          const fCfg = pickIndianVoiceConfig("female");
+          const mName = mCfg.voice ? mCfg.voice.name : "en-IN 👨";
+          const fName = fCfg.voice ? fCfg.voice.name : "en-IN 👩";
+          el.activeVoiceName.textContent = mName === fName ? `Auto (${mName})` : `Auto (${mName} / ${fName})`;
+        }
+        return;
+      }
+
+      const g = genderMode === "female" ? "female" : "male";
       if (useMacNativeAudio()) {
-        const macName = el.voiceSelect.value || (selectedGender === "female" ? "Lekha" : "Rishi");
+        const macName = el.voiceSelect.value || (g === "female" ? "Lekha" : "Rishi");
         el.activeVoiceName.textContent = `${macName} (Mac)`;
         return;
       }
-      const cfg = pickIndianVoiceConfig();
+      const cfg = pickIndianVoiceConfig(g);
       if (cfg.voice) {
         el.activeVoiceName.textContent = `${cfg.voice.name} (${cfg.voice.lang})`;
       } else {
-        el.activeVoiceName.textContent = selectedGender === "female" ? "Indian Female (en-IN)" : "Indian Male (en-IN)";
+        el.activeVoiceName.textContent = g === "female" ? "Indian Female (en-IN)" : "Indian Male (en-IN)";
       }
     }
 
@@ -1361,25 +1406,30 @@
 
     function getPaceConfig() {
       const pace = el.voicePace.value;
-      if (pace === "filmi") return { macRate: 175, webRate: 0.92, pitch: 0.96 };
-      if (pace === "rapid") return { macRate: 215, webRate: 1.12, pitch: 1.08 };
-      return { macRate: 195, webRate: 1.03, pitch: 1.08 };
+      if (pace === "filmi") return { macRate: 170, webRateMult: 0.92, pitchBase: 0.98 };
+      if (pace === "rapid") return { macRate: 210, webRateMult: 1.10, pitchBase: 1.04 };
+      return { macRate: 190, webRateMult: 1.00, pitchBase: 1.00 };
     }
 
-    async function speakText(text, myToken) {
+    async function speakText(text, myToken, opts = {}) {
       if (!el.voiceToggle.checked || isMuted || !text) return;
       if (myToken !== audioToken) return;
 
       el.micBadge.classList.add("show");
-      const { macRate, webRate, pitch } = getPaceConfig();
+      const { macRate, webRateMult, pitchBase } = getPaceConfig();
+      const effectiveGender = resolveEffectiveGender(opts.gender || "male");
+      const persona = PERSONAS[opts.persona] || (effectiveGender === "female" ? PERSONAS.heroine : PERSONAS.hero);
+      const customRate = opts.rate !== undefined ? opts.rate : persona.rate;
+      const customPitch = opts.pitch !== undefined ? opts.pitch : persona.pitch;
 
       if (useMacNativeAudio()) {
         try {
-          const macVoice = el.voiceSelect.value || (selectedGender === "female" ? "Lekha" : "Rishi");
+          const macVoice = el.voiceSelect.value || (effectiveGender === "female" ? "Lekha" : "Rishi");
+          const scaledMacRate = Math.max(125, Math.min(250, Math.round(macRate * customRate)));
           await fetch("./api/speak", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ text, voice: macVoice, rate: macRate })
+            body: JSON.stringify({ text, voice: macVoice, rate: scaledMacRate })
           });
           el.micBadge.classList.remove("show");
           return;
@@ -1397,22 +1447,23 @@
             resolve();
           };
           // Smart duration safety fallback (important on iOS Safari!)
-          const estMs = Math.max(2600, Math.min(8500, text.length * 75 + 1500));
+          const estMs = Math.max(2400, Math.min(8500, text.length * 85 + 1500));
           const safetyTimer = setTimeout(finish, estMs);
 
           try {
             if (myToken !== audioToken) return finish();
-            const cfg = pickIndianVoiceConfig();
+            const cfg = pickIndianVoiceConfig(effectiveGender);
             const u = new SpeechSynthesisUtterance(text);
-            u.rate = webRate;
-            u.pitch = Math.max(0.65, Math.min(1.5, pitch * cfg.pitchMult));
+            u.rate = Math.max(0.65, Math.min(1.45, customRate * webRateMult));
+            u.pitch = Math.max(0.55, Math.min(1.55, customPitch * pitchBase * cfg.pitchMult));
             u.volume = Math.max(0.2, getVolume());
             u.lang = cfg.lang;
             if (cfg.voice) {
               u.voice = cfg.voice;
             }
+            const icon = effectiveGender === "female" ? "👩" : "👨";
             u.onstart = () => {
-              el.audioStatusHint.textContent = `🎙️ Voice: ${cfg.voice ? cfg.voice.name : "Indian " + selectedGender} (${cfg.lang})`;
+              el.audioStatusHint.textContent = `${icon} ${persona.label} • ${cfg.voice ? cfg.voice.name : "en-IN"}`;
             };
             u.onend = finish;
             u.onerror = (ev) => {
@@ -1488,6 +1539,7 @@
       beatsToggle: document.getElementById("beatsToggle"),
       voiceToggle: document.getElementById("voiceToggle"),
       digitsToggle: document.getElementById("digitsToggle"),
+      genderAutoBtn: document.getElementById("genderAutoBtn"),
       genderMaleBtn: document.getElementById("genderMaleBtn"),
       genderFemaleBtn: document.getElementById("genderFemaleBtn"),
       activeVoiceName: document.getElementById("activeVoiceName"),
@@ -1577,6 +1629,10 @@
     function renderStage(num, isReplay = false) {
       const info = CALLS[num];
       const digits = formatDigitsCall(num);
+      const effGender = resolveEffectiveGender(info.gender);
+      const persona = PERSONAS[info.persona] || (effGender === "female" ? PERSONAS.heroine : PERSONAS.hero);
+      const gIcon = effGender === "female" ? "👩" : "👨";
+
       el.ballOuter.classList.remove("pop");
       void el.ballOuter.offsetWidth;
       el.ballOuter.classList.add("pop");
@@ -1584,7 +1640,7 @@
       el.ballEmoji.textContent = info.emoji;
       el.ballNumber.textContent = String(num);
       el.ballDigits.textContent = digits.label;
-      el.beatTag.textContent = `${isReplay ? "🔁 Encore • " : "🎬 "}${info.tag}`;
+      el.beatTag.textContent = `${isReplay ? "🔁 Encore • " : ""}${gIcon} ${info.tag} (${persona.label})`;
       el.rhymeLine.textContent = info.rhyme;
       el.callSpokenSub.textContent = `Ball #${state.history.indexOf(num) + 1} of 90 • "${digits.spoken}"`;
     }
@@ -1668,6 +1724,9 @@
       const myToken = ++audioToken;
       const info = CALLS[num];
       const digits = formatDigitsCall(num);
+      const effGender = resolveEffectiveGender(info.gender);
+      const persona = PERSONAS[info.persona] || (effGender === "female" ? PERSONAS.heroine : PERSONAS.hero);
+      const voiceOpts = { gender: info.gender, persona: info.persona };
 
       el.rhythmEq.classList.add("active");
       const beatWait = await playBeat(el.rhythmStyle.value);
@@ -1675,23 +1734,37 @@
         if (!(await waitWithToken(beatWait, myToken))) return;
       }
 
-      // 1. Speak the funny Bollywood rhyme
-      await speakText(info.rhyme, myToken);
-      if (myToken !== audioToken) return;
+      // 1. Deliver the Bollywood dialogue mimicking the actor/actress cadence & dramatic pauses!
+      const beats = Array.isArray(info.lines) && info.lines.length > 0
+        ? info.lines
+        : info.rhyme.split(/\s*(?:\.\.\.|—)\s*/).filter(Boolean);
 
-      // 2. Deliberate pause before repeating the final number
+      for (let i = 0; i < beats.length; i++) {
+        if (myToken !== audioToken) return;
+        // Build dramatic tension on the punchline beat (second-to-last or last phrase)
+        const isPunchline = beats.length > 2 && i === beats.length - 2;
+        const beatRate = isPunchline ? Math.max(0.70, persona.rate - 0.05) : persona.rate;
+        const beatPitch = isPunchline ? Math.min(1.45, persona.pitch + 0.06) : persona.pitch;
+        await speakText(beats[i], myToken, { gender: info.gender, persona: info.persona, rate: beatRate, pitch: beatPitch });
+        if (myToken !== audioToken) return;
+        if (i < beats.length - 1) {
+          if (!(await waitWithToken(persona.pause, myToken))) return;
+        }
+      }
+
+      // 2. Deliberate pause before repeating the final number clearly
       if (el.voiceToggle.checked && !isMuted) {
         if (!(await waitWithToken(850, myToken))) return;
 
+        // Clear announcement cadence for the repeated number in the same character's gender voice
+        const repeatOpts = { gender: info.gender, persona: effGender === "female" ? "heroine" : "hero", rate: 0.96 };
         if (el.digitsToggle.checked) {
-          // Speak digits cue ("Two, one" or "Single number"), then pause before the final number
-          await speakText(digits.prefix, myToken);
+          await speakText(digits.prefix, myToken, repeatOpts);
           if (myToken !== audioToken) return;
           if (!(await waitWithToken(650, myToken))) return;
-          await speakText(digits.finalSpoken, myToken);
+          await speakText(digits.finalSpoken, myToken, repeatOpts);
         } else {
-          // Pause already elapsed; repeat just the final number clearly
-          await speakText(`Number ${num}!`, myToken);
+          await speakText(`Number ${num}!`, myToken, repeatOpts);
         }
       }
 
@@ -1897,26 +1970,43 @@
       el.speedValue.textContent = `${parseFloat(el.speedSlider.value).toFixed(1)}s`;
     });
 
-    async function selectGender(gender) {
+    async function selectGenderMode(mode) {
       unlockIOSAudioSync();
-      selectedGender = gender;
+      genderMode = mode;
       el.voiceSelect.value = "";
-      el.genderMaleBtn.classList.toggle("active", gender === "male");
-      el.genderFemaleBtn.classList.toggle("active", gender === "female");
+      el.genderAutoBtn.classList.toggle("active", mode === "auto");
+      el.genderMaleBtn.classList.toggle("active", mode === "male");
+      el.genderFemaleBtn.classList.toggle("active", mode === "female");
       populateVoices();
       updateActiveVoiceBadge();
-      const label = gender === "female" ? "Indian Female" : "Indian Male";
-      showToast(`🇮🇳 Voice switched to ${label} (${el.activeVoiceName.textContent})`);
+
+      const labelMap = {
+        auto: "Auto Hero & Heroine",
+        male: "Indian Male",
+        female: "Indian Female"
+      };
+      showToast(`🇮🇳 Voice mode: ${labelMap[mode]} (${el.activeVoiceName.textContent})`);
+
       if (!state.autoRunning && el.voiceToggle.checked && !isMuted) {
         const myToken = ++audioToken;
         el.rhythmEq.classList.add("active");
-        await speakText(`Namaste! ${label} Bollywood caller ready!`, myToken);
+        if (mode === "auto") {
+          await speakText("Basanti! In kutton ke saamne... mat naachna!", myToken, { gender: "male", persona: "dharmendra" });
+          if (myToken === audioToken && (await waitWithToken(450, myToken))) {
+            await speakText("Main apni favourite hoon!", myToken, { gender: "female", persona: "geet" });
+          }
+        } else if (mode === "male") {
+          await speakText("Basanti! In kutton ke saamne... mat naachna!", myToken, { gender: "male", persona: "dharmendra" });
+        } else {
+          await speakText("Main apni favourite hoon! Chal Dhanno!", myToken, { gender: "female", persona: "geet" });
+        }
         if (myToken === audioToken) el.rhythmEq.classList.remove("active");
       }
     }
 
-    el.genderMaleBtn.addEventListener("click", () => selectGender("male"));
-    el.genderFemaleBtn.addEventListener("click", () => selectGender("female"));
+    el.genderAutoBtn.addEventListener("click", () => selectGenderMode("auto"));
+    el.genderMaleBtn.addEventListener("click", () => selectGenderMode("male"));
+    el.genderFemaleBtn.addEventListener("click", () => selectGenderMode("female"));
     el.voiceSelect.addEventListener("change", () => {
       updateActiveVoiceBadge();
       showToast(`🎙️ Voice set to ${el.activeVoiceName.textContent}`);
