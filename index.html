@@ -466,6 +466,32 @@
       gap: 10px;
     }
 
+    .gender-seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .gender-btn {
+      min-height: 40px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .gender-btn.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+      box-shadow: 0 0 12px rgba(245, 185, 66, 0.2);
+    }
+
     .sound-check-bar {
       display: flex;
       align-items: center;
@@ -762,9 +788,20 @@
             </div>
 
             <div class="field">
-              <label for="voiceSelect">Caller Voice</label>
+              <label>
+                <span>🇮🇳 Indian Accent Voice</span>
+                <span id="activeVoiceName" style="color:var(--gold);">Auto</span>
+              </label>
+              <div class="gender-seg" role="group" aria-label="Indian voice gender">
+                <button id="genderMaleBtn" class="gender-btn active" type="button">👨 Indian Male</button>
+                <button id="genderFemaleBtn" class="gender-btn" type="button">👩 Indian Female</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="voiceSelect">Specific Voice (Optional)</label>
               <select id="voiceSelect">
-                <option value="">🔊 Default System Voice (Most Reliable)</option>
+                <option value="">🇮🇳 Auto Indian Accent (Follows Male/Female)</option>
               </select>
             </div>
           </div>
@@ -1095,32 +1132,115 @@
     }
 
     // Load Voices (Works on iPhone Safari, Chrome, Desktop!)
+    let selectedGender = "male";
+
+    const INDIAN_MALE_RE = /\b(rishi|ravi|prabhat|madhur|neel|arjun|hemant|amit|male)\b|in-in-x-en[cd]/i;
+    const INDIAN_FEMALE_RE = /\b(isha|veena|sangeeta|lekha|kiyara|heera|neerja|swara|priya|aditi|kalpana|female)\b|in-in-x-en[ae]/i;
+
+    function isIndianVoice(v) {
+      const lang = (v.lang || "").toLowerCase().replace("_", "-");
+      const name = (v.name || "").toLowerCase();
+      return (
+        lang.startsWith("en-in") ||
+        lang.startsWith("hi-in") ||
+        lang === "hi" ||
+        name.includes("india") ||
+        INDIAN_MALE_RE.test(name) ||
+        INDIAN_FEMALE_RE.test(name)
+      );
+    }
+
+    function pickIndianVoiceConfig() {
+      if ("speechSynthesis" in window) {
+        const latest = window.speechSynthesis.getVoices() || [];
+        if (latest.length > 0) availableVoices = latest;
+      }
+
+      const manual = el.voiceSelect.value;
+      if (manual) {
+        const found = availableVoices.find(v => v.name === manual);
+        if (found) return { voice: found, lang: found.lang || "en-IN", pitchMult: 1.0 };
+      }
+
+      const indianVoices = availableVoices.filter(isIndianVoice);
+      const wantFemale = selectedGender === "female";
+
+      const rankVoice = (v) => {
+        const lang = (v.lang || "").toLowerCase().replace("_", "-");
+        const name = (v.name || "");
+        const isEnIn = lang.startsWith("en-in");
+        const isMaleMatch = INDIAN_MALE_RE.test(name);
+        const isFemaleMatch = INDIAN_FEMALE_RE.test(name);
+        const localPenalty = v.localService ? 0 : 10;
+
+        if (wantFemale) {
+          if (isEnIn && isFemaleMatch) return localPenalty + 0;
+          if (!isEnIn && isFemaleMatch) return localPenalty + 2;
+          if (isEnIn && !isMaleMatch) return localPenalty + 4;
+          if (isEnIn) return localPenalty + 6;
+          return localPenalty + 8;
+        } else {
+          if (isEnIn && isMaleMatch) return localPenalty + 0;
+          if (!isEnIn && isMaleMatch) return localPenalty + 2;
+          if (isEnIn && !isFemaleMatch) return localPenalty + 4;
+          if (isEnIn) return localPenalty + 6;
+          return localPenalty + 8;
+        }
+      };
+
+      if (indianVoices.length > 0) {
+        const sorted = [...indianVoices].sort((a, b) => rankVoice(a) - rankVoice(b));
+        const best = sorted[0];
+        const name = best.name || "";
+        const matchedGender = wantFemale ? INDIAN_FEMALE_RE.test(name) : INDIAN_MALE_RE.test(name);
+        // If device only has one Indian voice installed, subtly tune pitch for the chosen gender
+        const pitchMult = matchedGender ? 1.0 : (wantFemale ? 1.22 : 0.84);
+        return { voice: best, lang: best.lang || "en-IN", pitchMult };
+      }
+
+      // No explicit Indian voice listed yet: request en-IN accent with gender-tuned pitch
+      return { voice: null, lang: "en-IN", pitchMult: wantFemale ? 1.18 : 0.86 };
+    }
+
+    function updateActiveVoiceBadge() {
+      if (useMacNativeAudio()) {
+        const macName = el.voiceSelect.value || (selectedGender === "female" ? "Lekha" : "Rishi");
+        el.activeVoiceName.textContent = `${macName} (Mac)`;
+        return;
+      }
+      const cfg = pickIndianVoiceConfig();
+      if (cfg.voice) {
+        el.activeVoiceName.textContent = `${cfg.voice.name} (${cfg.voice.lang})`;
+      } else {
+        el.activeVoiceName.textContent = selectedGender === "female" ? "Indian Female (en-IN)" : "Indian Male (en-IN)";
+      }
+    }
+
     function populateVoices() {
       if (useMacNativeAudio()) {
         el.voiceSelect.innerHTML = [
-          '<option value="Rishi">🇮🇳 Rishi (Indian English)</option>',
-          '<option value="Lekha">🇮🇳 Lekha (Hindi Style)</option>',
+          '<option value="">🇮🇳 Auto Indian Accent (Follows Male/Female)</option>',
+          '<option value="Rishi">👨 Rishi (en-IN Male)</option>',
+          '<option value="Lekha">👩 Lekha (hi-IN Female)</option>',
           '<option value="Daniel">🇬🇧 Daniel (British MC)</option>',
-          '<option value="Samantha">🇺🇸 Samantha (Clear)</option>',
-          '<option value="Karen">🇦🇺 Karen (Lively)</option>'
+          '<option value="Samantha">🇺🇸 Samantha (Clear)</option>'
         ].join("");
+        updateActiveVoiceBadge();
         return;
       }
 
       if (!("speechSynthesis" in window)) return;
       availableVoices = window.speechSynthesis.getVoices() || [];
       const prev = el.voiceSelect.value;
-      el.voiceSelect.innerHTML = '<option value="">🔊 Default System Voice (Most Reliable)</option>';
+      el.voiceSelect.innerHTML = '<option value="">🇮🇳 Auto Indian Accent (Follows Male/Female)</option>';
 
-      // Prefer locally installed voices on iOS/macOS so we never pick an un-downloaded voice
+      // Sort Indian voices right to the top!
       const sorted = [...availableVoices].sort((a, b) => {
         const score = (v) => {
-          const lang = (v.lang || "").toLowerCase();
-          const name = (v.name || "").toLowerCase();
+          const lang = (v.lang || "").toLowerCase().replace("_", "-");
           const localBoost = v.localService ? 0 : 10;
-          if (name.includes("rishi")) return localBoost + 0;
-          if (lang.startsWith("en-in")) return localBoost + 1;
-          if (lang.startsWith("hi-in")) return localBoost + 2;
+          if (lang.startsWith("en-in")) return localBoost + 0;
+          if (lang.startsWith("hi-in")) return localBoost + 1;
           if (lang.startsWith("en-gb")) return localBoost + 3;
           if (lang.startsWith("en-us")) return localBoost + 4;
           if (lang.startsWith("en")) return localBoost + 5;
@@ -1132,26 +1252,19 @@
       sorted.forEach(v => {
         const opt = document.createElement("option");
         opt.value = v.name;
-        opt.textContent = `${v.name} (${v.lang})`;
+        const tag = isIndianVoice(v) ? "🇮🇳 " : "";
+        opt.textContent = `${tag}${v.name} (${v.lang})`;
         el.voiceSelect.appendChild(opt);
       });
 
       if (prev && sorted.some(v => v.name === prev)) {
         el.voiceSelect.value = prev;
       }
+      updateActiveVoiceBadge();
     }
 
     if ("speechSynthesis" in window) {
       window.speechSynthesis.onvoiceschanged = populateVoices;
-    }
-
-    function pickBrowserVoice() {
-      const selected = el.voiceSelect.value;
-      if (selected) {
-        return availableVoices.find(v => v.name === selected) || null;
-      }
-      // Return null for "Default System Voice" so iPhone iOS always uses its working installed voice!
-      return null;
     }
 
     async function stopAllAudio() {
@@ -1262,10 +1375,11 @@
 
       if (useMacNativeAudio()) {
         try {
+          const macVoice = el.voiceSelect.value || (selectedGender === "female" ? "Lekha" : "Rishi");
           await fetch("./api/speak", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ text, voice: el.voiceSelect.value || "Rishi", rate: macRate })
+            body: JSON.stringify({ text, voice: macVoice, rate: macRate })
           });
           el.micBadge.classList.remove("show");
           return;
@@ -1288,17 +1402,17 @@
 
           try {
             if (myToken !== audioToken) return finish();
+            const cfg = pickIndianVoiceConfig();
             const u = new SpeechSynthesisUtterance(text);
             u.rate = webRate;
-            u.pitch = pitch;
+            u.pitch = Math.max(0.65, Math.min(1.5, pitch * cfg.pitchMult));
             u.volume = Math.max(0.2, getVolume());
-            const voice = pickBrowserVoice();
-            if (voice) {
-              u.voice = voice;
-              u.lang = voice.lang;
+            u.lang = cfg.lang;
+            if (cfg.voice) {
+              u.voice = cfg.voice;
             }
             u.onstart = () => {
-              el.audioStatusHint.textContent = `🎙️ Voice active${voice ? ` (${voice.name})` : " (System)"}`;
+              el.audioStatusHint.textContent = `🎙️ Voice: ${cfg.voice ? cfg.voice.name : "Indian " + selectedGender} (${cfg.lang})`;
             };
             u.onend = finish;
             u.onerror = (ev) => {
@@ -1374,6 +1488,9 @@
       beatsToggle: document.getElementById("beatsToggle"),
       voiceToggle: document.getElementById("voiceToggle"),
       digitsToggle: document.getElementById("digitsToggle"),
+      genderMaleBtn: document.getElementById("genderMaleBtn"),
+      genderFemaleBtn: document.getElementById("genderFemaleBtn"),
+      activeVoiceName: document.getElementById("activeVoiceName"),
       voiceSelect: document.getElementById("voiceSelect"),
       voicePace: document.getElementById("voicePace"),
       audioStatusHint: document.getElementById("audioStatusHint"),
@@ -1778,6 +1895,31 @@
 
     el.speedSlider.addEventListener("input", () => {
       el.speedValue.textContent = `${parseFloat(el.speedSlider.value).toFixed(1)}s`;
+    });
+
+    async function selectGender(gender) {
+      unlockIOSAudioSync();
+      selectedGender = gender;
+      el.voiceSelect.value = "";
+      el.genderMaleBtn.classList.toggle("active", gender === "male");
+      el.genderFemaleBtn.classList.toggle("active", gender === "female");
+      populateVoices();
+      updateActiveVoiceBadge();
+      const label = gender === "female" ? "Indian Female" : "Indian Male";
+      showToast(`🇮🇳 Voice switched to ${label} (${el.activeVoiceName.textContent})`);
+      if (!state.autoRunning && el.voiceToggle.checked && !isMuted) {
+        const myToken = ++audioToken;
+        el.rhythmEq.classList.add("active");
+        await speakText(`Namaste! ${label} Bollywood caller ready!`, myToken);
+        if (myToken === audioToken) el.rhythmEq.classList.remove("active");
+      }
+    }
+
+    el.genderMaleBtn.addEventListener("click", () => selectGender("male"));
+    el.genderFemaleBtn.addEventListener("click", () => selectGender("female"));
+    el.voiceSelect.addEventListener("change", () => {
+      updateActiveVoiceBadge();
+      showToast(`🎙️ Voice set to ${el.activeVoiceName.textContent}`);
     });
 
     el.audioOutput.addEventListener("change", () => {
