@@ -627,6 +627,214 @@
     }
     .toast.show { opacity: 1; }
     .hidden { display: none !important; }
+
+    /* Mode Switcher Tabs (Host Caller vs Player Tickets) */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .mode-tab {
+      min-height: 42px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .mode-tab.active {
+      background: linear-gradient(135deg, var(--crimson), #9f1239);
+      border-color: var(--gold);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.35);
+    }
+
+    /* Ticket Generator View */
+    .view-stack { display: flex; flex-direction: column; gap: 14px; }
+
+    .ticket-toolbar {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ticket-toolbar-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 600px) {
+      .ticket-toolbar-grid { grid-template-columns: 1fr; }
+    }
+    .ticket-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .tickets-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .ticket-card {
+      background: var(--surface);
+      border: 2px dashed var(--gold);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+    .ticket-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .ticket-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ticket-meta {
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 3x9 Authentic Tambola Ticket Grid */
+    .t-grid {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 5px;
+    }
+    @media (max-width: 480px) {
+      .t-grid { gap: 3px; }
+    }
+    .t-cell {
+      height: 46px;
+      min-height: 40px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      position: relative;
+      user-select: none;
+    }
+    @media (max-width: 480px) {
+      .t-cell { height: 40px; font-size: 13.5px; border-radius: 7px; }
+    }
+    .t-cell.blank {
+      background: rgba(20, 8, 14, 0.45);
+      border-color: rgba(77, 32, 54, 0.45);
+      cursor: default;
+      pointer-events: none;
+    }
+    .t-cell.marked {
+      background: linear-gradient(135deg, var(--crimson), #be123c);
+      border: 2px solid var(--gold);
+      color: #fff;
+      box-shadow: 0 0 12px rgba(245, 185, 66, 0.45);
+      transform: scale(0.96);
+    }
+    .t-cell.marked::after {
+      content: "★";
+      position: absolute;
+      top: 1px;
+      right: 3px;
+      font-size: 9px;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    /* Prize Progress Badges */
+    .prize-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+    .prize-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .prize-pill.won {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: var(--green);
+      color: var(--green);
+    }
+    .prize-pill.fullhouse {
+      background: linear-gradient(135deg, var(--gold), #d97706);
+      border-color: #fef08a;
+      color: #14080e;
+      font-weight: 900;
+    }
+
+    /* Clean Print Layout for A4 Tambola Sheets */
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      header, .mode-tabs, #hostView, .ticket-toolbar, .prize-row, .ticket-copy-btn, .toast, #beatPlayer {
+        display: none !important;
+      }
+      #ticketsView { display: flex !important; }
+      .ticket-card {
+        background: #fff !important;
+        border: 2px dashed #222 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        padding: 10px !important;
+        margin-bottom: 10px !important;
+      }
+      .ticket-head { border-bottom-color: #999 !important; }
+      .ticket-title { color: #000 !important; }
+      .ticket-meta { color: #444 !important; }
+      .t-cell {
+        background: #fff !important;
+        color: #000 !important;
+        border: 1px solid #333 !important;
+        height: 36px !important;
+        font-size: 14px !important;
+      }
+      .t-cell.blank { background: #f3f4f6 !important; }
+      .t-cell.marked { background: #fde68a !important; color: #000 !important; }
+    }
   </style>
 </head>
 <body>
@@ -649,6 +857,13 @@
       </div>
     </header>
 
+    <!-- Mode Switcher: Host Caller vs Player Tickets -->
+    <nav class="mode-tabs" aria-label="App mode">
+      <button id="tabHostBtn" class="mode-tab active" type="button">🎤 Host Caller (1–90)</button>
+      <button id="tabTicketsBtn" class="mode-tab" type="button">🎟️ Player Tickets</button>
+    </nav>
+
+    <div id="hostView" class="view-stack">
     <div class="main-grid">
       <!-- Spotlight Stage -->
       <section class="card">
@@ -851,6 +1066,47 @@
       </div>
       <div id="masterBoard" class="board-grid"></div>
     </section>
+    </div>
+
+    <!-- Player Ticket Generator View -->
+    <div id="ticketsView" class="view-stack hidden">
+      <section class="card ticket-toolbar">
+        <div class="panel-title">
+          <span>🎟️ Bollywood Tambola Ticket Generator</span>
+          <span style="font-size:11.5px;color:var(--gold);font-weight:700;">Official 3×9 • 15 Numbers</span>
+        </div>
+
+        <div class="ticket-toolbar-grid">
+          <div class="field">
+            <label for="playerNameInput">Player / Family Name (Printed on tickets)</label>
+            <input id="playerNameInput" type="text" maxlength="32" placeholder="e.g. Rahul, Team Simran, Table 1" />
+          </div>
+
+          <div class="field">
+            <label for="ticketCountSelect">How Many Tickets?</label>
+            <select id="ticketCountSelect">
+              <option value="1">1 Ticket (15 numbers)</option>
+              <option value="2" selected>2 Tickets (30 unique numbers)</option>
+              <option value="3">3 Tickets (45 unique numbers)</option>
+              <option value="6">6 Tickets — Full Sheet (All 1–90!)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ticket-actions">
+          <button id="genTicketsBtn" class="btn-primary" type="button">🎲 Generate New Tickets</button>
+          <button id="clearMarksBtn" type="button">🧹 Clear Marks</button>
+          <button id="printTicketsBtn" class="btn-gold" type="button">🖨️ Print / PDF</button>
+          <button id="shareTicketsLinkBtn" type="button">📤 Share Player Link</button>
+        </div>
+
+        <div class="ios-tip">
+          👆 <strong>How to play:</strong> Tap numbers on your ticket as the host calls them! Prizes (<em>Jaldi 5, Top/Mid/Bottom Lines, 4 Corners, Full House</em>) light up automatically, and your marks auto-save if you refresh.
+        </div>
+      </section>
+
+      <div id="ticketsContainer" class="tickets-grid"></div>
+    </div>
   </div>
 
   <div id="toast" class="toast"></div>
@@ -2052,6 +2308,361 @@
       populateVoices();
     }
 
+    // =========================================================================
+    // 4. OFFICIAL INDIAN TAMBOLA (HOUSIE) 3x9 TICKET GENERATOR & PLAY TRACKER
+    //    - 3 rows x 9 columns, 15 numbers per ticket, exactly 5 per row
+    //    - Column ranges: 1–9, 10–19, ..., 70–79, 80–90
+    //    - Every column has 1–3 numbers, sorted ascending top-to-bottom
+    //    - Full 6-ticket strip uses ALL 90 numbers 1–90 exactly once!
+    // =========================================================================
+    const TICKETS_STORAGE_KEY = "bollywood_tambola_tickets_v1";
+
+    function shuffleArr(arr) {
+      const a = [...arr];
+      const buf = new Uint32Array(1);
+      for (let i = a.length - 1; i > 0; i--) {
+        let j;
+        if (window.crypto && window.crypto.getRandomValues) {
+          window.crypto.getRandomValues(buf);
+          j = buf[0] % (i + 1);
+        } else {
+          j = Math.floor(Math.random() * (i + 1));
+        }
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildTicketGridFromColNumbers(colNums) {
+      // colNums is array of 9 arrays (each length 1..3, sorted ascending), total = 15
+      const grid = [Array(9).fill(null), Array(9).fill(null), Array(9).fill(null)];
+      const rowCounts = [0, 0, 0];
+
+      // Process columns in descending count order (3s -> 2s -> 1s) so rowCounts always hits [5, 5, 5]
+      const colOrder = shuffleArr([0, 1, 2, 3, 4, 5, 6, 7, 8])
+        .sort((a, b) => colNums[b].length - colNums[a].length);
+
+      for (const c of colOrder) {
+        const nums = colNums[c];
+        const k = nums.length;
+        let chosenRows;
+        if (k === 3) {
+          chosenRows = [0, 1, 2];
+        } else {
+          const rowsByLoad = shuffleArr([0, 1, 2]).sort((r1, r2) => rowCounts[r1] - rowCounts[r2]);
+          chosenRows = rowsByLoad.slice(0, k).sort((a, b) => a - b);
+        }
+        chosenRows.forEach((r, idx) => {
+          grid[r][c] = nums[idx];
+          rowCounts[r]++;
+        });
+      }
+      return grid;
+    }
+
+    function generateFullHousieStrip() {
+      // Distribute 90 numbers across 6 tickets: each ticket gets 15 numbers, 1..3 per column
+      const colTotals = [9, 10, 10, 10, 10, 10, 10, 10, 11];
+      let counts = null;
+
+      for (let attempt = 0; attempt < 50; attempt++) {
+        const mat = Array.from({ length: 6 }, () => Array(9).fill(1));
+        const tickRem = Array(6).fill(6); // each ticket needs 6 more (9 + 6 = 15)
+        const colOrder = [8, ...shuffleArr([1, 2, 3, 4, 5, 6, 7]), 0];
+        let ok = true;
+
+        for (const c of colOrder) {
+          let rem = colTotals[c] - 6; // 3, 4, or 5 extra numbers to place in column c
+          while (rem > 0) {
+            const candidates = [0, 1, 2, 3, 4, 5].filter(t => tickRem[t] > 0 && mat[t][c] < 3);
+            if (!candidates.length) { ok = false; break; }
+            // Prefer tickets with higher remaining capacity & fewer numbers in this col
+            candidates.sort((a, b) => {
+              const diff = (tickRem[b] - mat[b][c]) - (tickRem[a] - mat[a][c]);
+              return diff !== 0 ? diff : (Math.random() - 0.5);
+            });
+            // Pick from top candidates with slight randomness for variety
+            const topScore = tickRem[candidates[0]] - mat[candidates[0]][c];
+            const bestPool = candidates.filter(t => (tickRem[t] - mat[t][c]) >= topScore - 1);
+            const chosen = bestPool[Math.floor(Math.random() * bestPool.length)];
+            mat[chosen][c]++;
+            tickRem[chosen]--;
+            rem--;
+          }
+          if (!ok) break;
+        }
+        if (ok && tickRem.every(x => x === 0)) {
+          counts = mat;
+          break;
+        }
+      }
+
+      // Build shuffled pools for each of the 9 columns
+      const pools = colTotals.map((len, c) => {
+        const start = c === 0 ? 1 : c * 10;
+        const arr = Array.from({ length: len }, (_, i) => start + i);
+        return shuffleArr(arr);
+      });
+
+      const tickets = [];
+      for (let t = 0; t < 6; t++) {
+        const colNums = [];
+        for (let c = 0; c < 9; c++) {
+          const k = counts[t][c];
+          const picked = pools[c].splice(0, k).sort((a, b) => a - b);
+          colNums.push(picked);
+        }
+        tickets.push({
+          id: `T${Date.now().toString(36).slice(-4).toUpperCase()}-${t + 1}`,
+          grid: buildTicketGridFromColNumbers(colNums),
+          marked: []
+        });
+      }
+      return tickets;
+    }
+
+    const ticketState = {
+      playerName: "",
+      count: 2,
+      tickets: []
+    };
+
+    const tel = {
+      tabHostBtn: document.getElementById("tabHostBtn"),
+      tabTicketsBtn: document.getElementById("tabTicketsBtn"),
+      hostView: document.getElementById("hostView"),
+      ticketsView: document.getElementById("ticketsView"),
+      playerNameInput: document.getElementById("playerNameInput"),
+      ticketCountSelect: document.getElementById("ticketCountSelect"),
+      genTicketsBtn: document.getElementById("genTicketsBtn"),
+      clearMarksBtn: document.getElementById("clearMarksBtn"),
+      printTicketsBtn: document.getElementById("printTicketsBtn"),
+      shareTicketsLinkBtn: document.getElementById("shareTicketsLinkBtn"),
+      ticketsContainer: document.getElementById("ticketsContainer")
+    };
+
+    function saveTicketsToStorage() {
+      try {
+        localStorage.setItem(TICKETS_STORAGE_KEY, JSON.stringify(ticketState));
+      } catch (_) {}
+    }
+
+    function loadTicketsFromStorage() {
+      try {
+        const raw = localStorage.getItem(TICKETS_STORAGE_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.tickets) && parsed.tickets.length > 0) {
+          ticketState.playerName = parsed.playerName || "";
+          ticketState.count = parsed.count || parsed.tickets.length;
+          ticketState.tickets = parsed.tickets;
+          tel.playerNameInput.value = ticketState.playerName;
+          tel.ticketCountSelect.value = String(ticketState.count);
+          return true;
+        }
+      } catch (_) {}
+      return false;
+    }
+
+    function evaluateTicketPrizes(ticket) {
+      const mSet = new Set(ticket.marked);
+      const rowNums = ticket.grid.map(row => row.filter(n => n !== null));
+      const allNums = rowNums.flat();
+
+      const markedCount = allNums.filter(n => mSet.has(n)).length;
+      const topDone = rowNums[0].every(n => mSet.has(n));
+      const midDone = rowNums[1].every(n => mSet.has(n));
+      const botDone = rowNums[2].every(n => mSet.has(n));
+      const corners = [
+        rowNums[0][0], rowNums[0][rowNums[0].length - 1],
+        rowNums[2][0], rowNums[2][rowNums[2].length - 1]
+      ];
+      const cornersDone = corners.every(n => mSet.has(n));
+      const jaldi5 = markedCount >= 5;
+      const fullHouse = markedCount === 15;
+
+      return { markedCount, jaldi5, topDone, midDone, botDone, cornersDone, fullHouse, allNums };
+    }
+
+    function renderTickets() {
+      tel.ticketsContainer.innerHTML = "";
+      const holder = ticketState.playerName.trim();
+
+      ticketState.tickets.forEach((ticket, idx) => {
+        const p = evaluateTicketPrizes(ticket);
+        const mSet = new Set(ticket.marked);
+
+        const card = document.createElement("article");
+        card.className = "ticket-card";
+
+        // Header
+        const head = document.createElement("div");
+        head.className = "ticket-head";
+        head.innerHTML = `
+          <div class="ticket-title">
+            <span>🎟️ Ticket #${idx + 1}${holder ? ` • ${holder.replace(/</g, "&lt;")}` : ""}</span>
+          </div>
+          <div class="ticket-meta">
+            <span>Marked: <strong style="color:var(--gold);">${p.markedCount}/15</strong></span>
+            <span>•</span>
+            <span>${ticket.id}</span>
+            <button type="button" class="btn-sm ticket-copy-btn" data-copy-idx="${idx}" style="min-height:30px;padding:4px 9px;font-size:11.5px;">📋 Copy Marked</button>
+          </div>
+        `;
+        card.appendChild(head);
+
+        // 3x9 Grid
+        const gridEl = document.createElement("div");
+        gridEl.className = "t-grid";
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 9; c++) {
+            const val = ticket.grid[r][c];
+            const cell = document.createElement("button");
+            cell.type = "button";
+            if (val === null) {
+              cell.className = "t-cell blank";
+              cell.setAttribute("aria-hidden", "true");
+              cell.tabIndex = -1;
+            } else {
+              const isMarked = mSet.has(val);
+              cell.className = isMarked ? "t-cell marked" : "t-cell";
+              cell.textContent = String(val);
+              cell.setAttribute("aria-pressed", String(isMarked));
+              cell.addEventListener("click", () => toggleTicketMark(idx, val));
+            }
+            gridEl.appendChild(cell);
+          }
+        }
+        card.appendChild(gridEl);
+
+        // Prize Progress Row
+        const prizeRow = document.createElement("div");
+        prizeRow.className = "prize-row";
+        const badges = [
+          { label: "⭐ Jaldi 5", won: p.jaldi5 },
+          { label: "👑 Top Line", won: p.topDone },
+          { label: "🎬 Mid Line", won: p.midDone },
+          { label: "🔥 Bottom Line", won: p.botDone },
+          { label: "💎 4 Corners", won: p.cornersDone },
+          { label: "🏆 FULL HOUSE", won: p.fullHouse, full: true }
+        ];
+        badges.forEach(b => {
+          const sp = document.createElement("span");
+          sp.className = b.won ? (b.full ? "prize-pill fullhouse" : "prize-pill won") : "prize-pill";
+          sp.textContent = b.won ? `✓ ${b.label}` : b.label;
+          prizeRow.appendChild(sp);
+        });
+        card.appendChild(prizeRow);
+
+        // Copy Marked Numbers button handler
+        const copyBtn = head.querySelector(".ticket-copy-btn");
+        copyBtn.addEventListener("click", async () => {
+          const numsToCopy = ticket.marked.length > 0 ? [...ticket.marked].sort((a, b) => a - b) : p.allNums.sort((a, b) => a - b);
+          const text = numsToCopy.join(", ");
+          try {
+            await navigator.clipboard.writeText(text);
+            showToast(`📋 Copied ${ticket.marked.length > 0 ? "marked" : "all"} numbers: ${text}`);
+          } catch (_) {
+            showToast(`Numbers: ${text}`);
+          }
+        });
+
+        tel.ticketsContainer.appendChild(card);
+      });
+    }
+
+    function toggleTicketMark(ticketIdx, num) {
+      const ticket = ticketState.tickets[ticketIdx];
+      if (!ticket) return;
+      const before = evaluateTicketPrizes(ticket);
+      const pos = ticket.marked.indexOf(num);
+      if (pos >= 0) {
+        ticket.marked.splice(pos, 1);
+      } else {
+        ticket.marked.push(num);
+      }
+      const after = evaluateTicketPrizes(ticket);
+      saveTicketsToStorage();
+      renderTickets();
+
+      // Celebrate newly completed prizes!
+      if (!before.fullHouse && after.fullHouse) {
+        showToast(`🏆 FULL HOUSE on Ticket #${ticketIdx + 1}! Shout TAMBOLA!!`);
+        unlockIOSAudioSync();
+        playBeat("shabaash");
+      } else if (!before.topDone && after.topDone) {
+        showToast(`👑 Top Line complete on Ticket #${ticketIdx + 1}!`);
+      } else if (!before.midDone && after.midDone) {
+        showToast(`🎬 Middle Line complete on Ticket #${ticketIdx + 1}!`);
+      } else if (!before.botDone && after.botDone) {
+        showToast(`🔥 Bottom Line complete on Ticket #${ticketIdx + 1}!`);
+      } else if (!before.cornersDone && after.cornersDone) {
+        showToast(`💎 Four Corners complete on Ticket #${ticketIdx + 1}!`);
+      } else if (!before.jaldi5 && after.jaldi5) {
+        showToast(`⭐ Jaldi 5 ready on Ticket #${ticketIdx + 1}!`);
+      }
+    }
+
+    function generateNewTickets(showNotice = true) {
+      const count = parseInt(tel.ticketCountSelect.value, 10) || 2;
+      ticketState.count = count;
+      ticketState.playerName = tel.playerNameInput.value.trim();
+      const strip = generateFullHousieStrip();
+      ticketState.tickets = strip.slice(0, count);
+      saveTicketsToStorage();
+      renderTickets();
+      if (showNotice) {
+        showToast(`🎟️ Generated ${count} fresh Bollywood Tambola ticket${count > 1 ? "s" : ""}!`);
+      }
+    }
+
+    function switchAppMode(mode) {
+      const isTickets = mode === "tickets";
+      tel.tabHostBtn.classList.toggle("active", !isTickets);
+      tel.tabTicketsBtn.classList.toggle("active", isTickets);
+      tel.hostView.classList.toggle("hidden", isTickets);
+      tel.ticketsView.classList.toggle("hidden", !isTickets);
+      if (isTickets && ticketState.tickets.length === 0) {
+        generateNewTickets(false);
+      }
+    }
+
+    tel.tabHostBtn.addEventListener("click", () => switchAppMode("host"));
+    tel.tabTicketsBtn.addEventListener("click", () => switchAppMode("tickets"));
+    tel.genTicketsBtn.addEventListener("click", () => generateNewTickets(true));
+    tel.ticketCountSelect.addEventListener("change", () => generateNewTickets(true));
+    tel.playerNameInput.addEventListener("input", () => {
+      ticketState.playerName = tel.playerNameInput.value;
+      saveTicketsToStorage();
+      renderTickets();
+    });
+    tel.clearMarksBtn.addEventListener("click", () => {
+      ticketState.tickets.forEach(t => { t.marked = []; });
+      saveTicketsToStorage();
+      renderTickets();
+      showToast("🧹 Cleared all marks on your tickets!");
+    });
+    tel.printTicketsBtn.addEventListener("click", () => window.print());
+    tel.shareTicketsLinkBtn.addEventListener("click", async () => {
+      const url = `${location.origin}${location.pathname}?mode=tickets`;
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "Bollywood Masala Tambola — Player Tickets",
+            text: "Grab your Bollywood Tambola tickets and play along!",
+            url
+          });
+          return;
+        } catch (_) {}
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast("📤 Player Tickets link copied! Paste in WhatsApp/iMessage.");
+      } catch (_) {
+        showToast(`Share link: ${url}`);
+      }
+    });
+
     // Start preloading Bollywood WAV blobs immediately so playback has zero lag on tap
     preloadAllSounds();
     buildBoard();
@@ -2060,6 +2671,15 @@
     updateStatusUI();
     updateMuteUI();
     detectEnvironment();
+    if (!loadTicketsFromStorage()) {
+      generateNewTickets(false);
+    } else {
+      renderTickets();
+    }
+    const urlMode = new URLSearchParams(location.search).get("mode");
+    if (urlMode === "tickets") {
+      switchAppMode("tickets");
+    }
   </script>
 </body>
 </html>
