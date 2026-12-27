@@ -816,6 +816,8 @@
   </div>
 
   <div id="toast" class="toast"></div>
+  <!-- Persistent HTML5 Audio element: plays via iOS Media Playback channel (works even in Silent Mode!) -->
+  <audio id="beatPlayer" playsinline preload="auto" src="./sounds/dhol.wav"></audio>
 
   <script>
     // =========================================================================
@@ -957,21 +959,26 @@
     }
 
     // =========================================================================
-    // 2. iPHONE SAFARI + DESKTOP AUDIO ENGINE (Unlocked Web Audio WAV + Speech)
+    // 2. iPHONE SAFARI + DESKTOP AUDIO ENGINE
+    //    Uses persistent HTML5 <audio> (plays even in iOS Silent Mode!) +
+    //    AudioContext fallback + clean non-cancelling SpeechSynthesis queue
     // =========================================================================
     let hasLocalMacServer = false;
     let isMuted = false;
     let audioToken = 0;
 
-    // Single shared unlocked AudioContext for iPhone Safari auto-call reliability!
+    const beatPlayer = document.getElementById("beatPlayer");
+    const blobUrls = {};
+    const decodedBuffers = {};
+    const fetchPromises = {};
     let audioCtx = null;
     let gainNode = null;
     let activeBufferSource = null;
-    const decodedBuffers = {};
-    const fetchPromises = {};
-    let iosSpeechPrimed = false;
+    let iosUnlocked = false;
     let wakeLock = null;
     let availableVoices = [];
+    // Strong ref prevents iOS Safari / WebKit GC from killing active utterances mid-speech
+    window.__activeUtterance = null;
 
     const BEAT_NAMES = ["dhol", "nagin", "hero", "masala", "shabaash"];
 
@@ -979,8 +986,34 @@
       return isMuted ? 0 : parseInt(el.volumeSlider.value, 10) / 100;
     }
 
-    // MUST be called synchronously inside every user tap/click to unlock iOS Safari audio!
+    function preloadAllSounds() {
+      BEAT_NAMES.forEach((name) => {
+        if (fetchPromises[name]) return;
+        fetchPromises[name] = fetch(`./sounds/${name}.wav`)
+          .then(r => {
+            if (!r.ok) throw new Error(`HTTP ${r.status}`);
+            return r.arrayBuffer();
+          })
+          .then(arr => {
+            blobUrls[name] = URL.createObjectURL(new Blob([arr], { type: "audio/wav" }));
+            if (audioCtx) {
+              const p = audioCtx.decodeAudioData(
+                arr.slice(0),
+                (buf) => { decodedBuffers[name] = buf; },
+                () => {}
+              );
+              if (p && typeof p.then === "function") {
+                p.then((buf) => { decodedBuffers[name] = buf; }).catch(() => {});
+              }
+            }
+          })
+          .catch(() => {});
+      });
+    }
+
+    // MUST be called synchronously inside user tap handlers to unlock iOS Safari audio!
     function unlockIOSAudioSync() {
+      // 1. Unlock Web Audio Context (fallback engine)
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (Ctx) {
         if (!audioCtx) {
@@ -992,7 +1025,6 @@
         if (audioCtx.state === "suspended") {
           audioCtx.resume().catch(() => {});
         }
-        // Play a 1-sample silent buffer synchronously to permanently unlock iOS Web Audio
         try {
           const silentBuf = audioCtx.createBuffer(1, 1, 22050);
           const src = audioCtx.createBufferSource();
@@ -1002,52 +1034,21 @@
         } catch (_) {}
       }
 
-      // Prime iOS Safari speechSynthesis on first tap
-      if (!iosSpeechPrimed && "speechSynthesis" in window) {
-        iosSpeechPrimed = true;
+      if (iosUnlocked) return;
+      iosUnlocked = true;
+
+      // Prime iOS Safari speechSynthesis synchronously inside the first tap without calling cancel()
+      if ("speechSynthesis" in window) {
         try {
-          const prime = new SpeechSynthesisUtterance(" ");
-          prime.volume = 0;
+          const prime = new SpeechSynthesisUtterance(".");
+          prime.volume = 0.01;
           prime.rate = 2;
+          window.__activeUtterance = prime;
           window.speechSynthesis.speak(prime);
         } catch (_) {}
       }
 
-      // Kick off preloading all 5 Bollywood WAV files in background
-      BEAT_NAMES.forEach(preloadBeatBuffer);
-    }
-
-    function preloadBeatBuffer(name) {
-      if (decodedBuffers[name]) return Promise.resolve(decodedBuffers[name]);
-      if (fetchPromises[name]) return fetchPromises[name];
-
-      fetchPromises[name] = fetch(`./sounds/${name}.wav`)
-        .then(r => {
-          if (!r.ok) throw new Error(`HTTP ${r.status}`);
-          return r.arrayBuffer();
-        })
-        .then(arr => {
-          if (!audioCtx) {
-            const Ctx = window.AudioContext || window.webkitAudioContext;
-            if (!Ctx) return null;
-            audioCtx = new Ctx();
-            gainNode = audioCtx.createGain();
-            gainNode.gain.setValueAtTime(getVolume(), audioCtx.currentTime);
-            gainNode.connect(audioCtx.destination);
-          }
-          // Safari supports both callback and promise decodeAudioData
-          return new Promise((resolve, reject) => {
-            const p = audioCtx.decodeAudioData(arr.slice(0), resolve, reject);
-            if (p && typeof p.then === "function") p.then(resolve).catch(reject);
-          });
-        })
-        .then(decoded => {
-          decodedBuffers[name] = decoded;
-          return decoded;
-        })
-        .catch(() => null);
-
-      return fetchPromises[name];
+      preloadAllSounds();
     }
 
     function useMacNativeAudio() {
@@ -1132,12 +1133,20 @@
       audioToken++;
       el.micBadge.classList.remove("show");
       el.rhythmEq.classList.remove("active");
+      try {
+        beatPlayer.pause();
+        beatPlayer.currentTime = 0;
+      } catch (_) {}
       if (activeBufferSource) {
         try { activeBufferSource.stop(); } catch (_) {}
         activeBufferSource = null;
       }
       if ("speechSynthesis" in window) {
-        try { window.speechSynthesis.cancel(); } catch (_) {}
+        try {
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+          }
+        } catch (_) {}
       }
       if (hasLocalMacServer) {
         try { await fetch("./api/stop", { method: "POST" }); } catch (_) {}
@@ -1166,22 +1175,36 @@
         } catch (_) {}
       }
 
-      // iPhone Safari / Web Audio Buffer playback (works reliably inside auto-call timers!)
-      const buffer = await preloadBeatBuffer(beat);
-      if (buffer && audioCtx && gainNode) {
-        if (audioCtx.state === "suspended") {
-          try { await audioCtx.resume(); } catch (_) {}
+      // Primary: Persistent HTML5 <audio> element (plays loud on iPhone even in Silent Mode!)
+      try {
+        const targetSrc = blobUrls[beat] || `./sounds/${beat}.wav`;
+        beatPlayer.pause();
+        if (beatPlayer.dataset.loadedSrc !== targetSrc) {
+          beatPlayer.src = targetSrc;
+          beatPlayer.dataset.loadedSrc = targetSrc;
         }
-        if (activeBufferSource) {
-          try { activeBufferSource.stop(); } catch (_) {}
+        beatPlayer.currentTime = 0;
+        beatPlayer.volume = Math.min(1, vol);
+        await beatPlayer.play();
+        return beat === "shabaash" ? 1100 : 850;
+      } catch (_) {
+        // Fallback: Unlocked Web Audio API buffer playback
+        const buffer = decodedBuffers[beat];
+        if (buffer && audioCtx && gainNode) {
+          if (audioCtx.state === "suspended") {
+            try { await audioCtx.resume(); } catch (_) {}
+          }
+          if (activeBufferSource) {
+            try { activeBufferSource.stop(); } catch (_) {}
+          }
+          gainNode.gain.setValueAtTime(vol, audioCtx.currentTime);
+          const src = audioCtx.createBufferSource();
+          src.buffer = buffer;
+          src.connect(gainNode);
+          src.start(0);
+          activeBufferSource = src;
+          return Math.min(900, Math.round(buffer.duration * 780));
         }
-        gainNode.gain.setValueAtTime(vol, audioCtx.currentTime);
-        const src = audioCtx.createBufferSource();
-        src.buffer = buffer;
-        src.connect(gainNode);
-        src.start(0);
-        activeBufferSource = src;
-        return Math.min(820, Math.round(buffer.duration * 750));
       }
       return 0;
     }
@@ -1227,25 +1250,26 @@
           const safetyTimer = setTimeout(finish, estMs);
 
           try {
-            window.speechSynthesis.cancel();
-            setTimeout(() => {
-              if (myToken !== audioToken) return finish();
-              const u = new SpeechSynthesisUtterance(text);
-              u.rate = webRate;
-              u.pitch = pitch;
-              u.volume = Math.max(0.15, getVolume());
-              const voice = pickBrowserVoice();
-              if (voice) {
-                u.voice = voice;
-                u.lang = voice.lang;
-              } else {
-                u.lang = "en-IN";
-              }
-              u.onend = finish;
-              u.onerror = finish;
+            if (myToken !== audioToken) return finish();
+            const u = new SpeechSynthesisUtterance(text);
+            u.rate = webRate;
+            u.pitch = pitch;
+            u.volume = Math.max(0.2, getVolume());
+            const voice = pickBrowserVoice();
+            if (voice) {
+              u.voice = voice;
+              u.lang = voice.lang;
+            } else {
+              u.lang = "en-IN";
+            }
+            u.onend = finish;
+            u.onerror = finish;
+            window.__activeUtterance = u;
+            // Only resume if paused; NEVER call cancel() between sequential lines on iOS Safari!
+            if (window.speechSynthesis.paused) {
               window.speechSynthesis.resume();
-              window.speechSynthesis.speak(u);
-            }, 60);
+            }
+            window.speechSynthesis.speak(u);
           } catch (_) {
             finish();
           }
@@ -1755,6 +1779,8 @@
       populateVoices();
     }
 
+    // Start preloading Bollywood WAV blobs immediately so playback has zero lag on tap
+    preloadAllSounds();
     buildBoard();
     updateBoard();
     updateCounters();
