@@ -916,10 +916,28 @@
 
     const DIGIT_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
     function formatDigitsCall(n) {
-      if (n < 10) return { label: `Single ${n}`, spoken: `Single number ${n}!` };
+      if (n < 10) {
+        return {
+          label: `Single ${n}`,
+          prefix: "Single number",
+          finalSpoken: `${n}!`,
+          spoken: `Single number ... ${n}!`
+        };
+      }
       const d1 = Math.floor(n / 10);
       const d2 = n % 10;
-      return { label: `${d1} • ${d2}`, spoken: `${DIGIT_WORDS[d1]}, ${DIGIT_WORDS[d2]}, number ${n}!` };
+      return {
+        label: `${d1} • ${d2}`,
+        prefix: `${DIGIT_WORDS[d1]}, ${DIGIT_WORDS[d2]}`,
+        finalSpoken: `Number ${n}!`,
+        spoken: `${DIGIT_WORDS[d1]}, ${DIGIT_WORDS[d2]} ... number ${n}!`
+      };
+    }
+
+    function waitWithToken(ms, myToken) {
+      return new Promise((resolve) => {
+        setTimeout(() => resolve(myToken === audioToken), ms);
+      });
     }
 
     function createShuffledDeck() {
@@ -1205,7 +1223,7 @@
             resolve();
           };
           // Smart duration safety fallback (important on iOS Safari!)
-          const estMs = Math.max(3800, Math.min(8500, text.length * 75 + 1800));
+          const estMs = Math.max(2600, Math.min(8500, text.length * 75 + 1500));
           const safetyTimer = setTimeout(finish, estMs);
 
           try {
@@ -1468,15 +1486,33 @@
       const myToken = ++audioToken;
       const info = CALLS[num];
       const digits = formatDigitsCall(num);
-      const speechLine = el.digitsToggle.checked ? `${info.rhyme} ${digits.spoken}` : info.rhyme;
 
       el.rhythmEq.classList.add("active");
       const beatWait = await playBeat(el.rhythmStyle.value);
       if (beatWait > 0 && el.beatsToggle.checked && !isMuted) {
-        await new Promise(r => setTimeout(r, beatWait));
+        if (!(await waitWithToken(beatWait, myToken))) return;
       }
+
+      // 1. Speak the funny Bollywood rhyme
+      await speakText(info.rhyme, myToken);
       if (myToken !== audioToken) return;
-      await speakText(speechLine, myToken);
+
+      // 2. Deliberate pause before repeating the final number
+      if (el.voiceToggle.checked && !isMuted) {
+        if (!(await waitWithToken(850, myToken))) return;
+
+        if (el.digitsToggle.checked) {
+          // Speak digits cue ("Two, one" or "Single number"), then pause before the final number
+          await speakText(digits.prefix, myToken);
+          if (myToken !== audioToken) return;
+          if (!(await waitWithToken(650, myToken))) return;
+          await speakText(digits.finalSpoken, myToken);
+        } else {
+          // Pause already elapsed; repeat just the final number clearly
+          await speakText(`Number ${num}!`, myToken);
+        }
+      }
+
       if (myToken === audioToken) el.rhythmEq.classList.remove("active");
     }
 
