@@ -1,0 +1,359 @@
+01. [Female | Deepika • Om Shanti Om — Deepika Dramatic]
+    Dialogue: Ek chutki sindoor ki keemat tum kya jaano Ramesh Babu — number one!
+    Narration: Ek chutki sindoor ki keemat... [pause] tum kya jaano Ramesh Babu! [pause] Number one! [0.85s pause] Single number ... 1!
+
+02. [Female | Do Anjaane — Rekha Poetic]
+    Dialogue: Do anjaane, dil ke deewane — number two!
+    Narration: Do anjaane... [pause] dil ke deewane! [pause] Number two! [0.85s pause] Single number ... 2!
+
+03. [Male | Gabbar • Sholay — Gabbar Drawl]
+    Dialogue: Arrey oh Sambha... kitne aadmi the?! Teen sardar! — number three!
+    Narration: Arrey oh Sambha... [pause] kitne aadmi the?! [pause] Teen sardar! [pause] Number three! [0.85s pause] Single number ... 3!
+
+04. [Male | Party Anthem — Govinda Hype]
+    Dialogue: Chaar botal party, dance floor pe roar — number four!
+    Narration: Chaar botal party, dance floor pe roar — number four! [0.85s pause] Single number ... 4!
+
+05. [Male | Amitabh • Do Aur Do Paanch — Amitabh Baritone]
+    Dialogue: Do aur do paanch, Amitabh ka dance — number five!
+    Narration: Do aur do paanch... [pause] Amitabh ka dance! [pause] Number five! [0.85s pause] Single number ... 5!
+
+06. [Male | Aamir • Lagaan — Filmi Hero]
+    Dialogue: Chhe balls, ek over, Lagaan mein chhakka — number six!
+    Narration: Chhe balls, ek over... [pause] Lagaan mein chhakka! [pause] Number six! [0.85s pause] Single number ... 6!
+
+07. [Female | Divya Bharti • Vishwatma — Bollywood Diva]
+    Dialogue: Saat samundar paar... main tere peeche peeche aa gayi — number seven!
+    Narration: Saat samundar paar... [pause] main tere peeche peeche aa gayi! [pause] Number seven! [0.85s pause] Single number ... 7!
+
+08. [Female | Kajol • DDLJ Train — Kajol Expressive]
+    Dialogue: Aath baj gaye! Raj aur Simran don't be late — number eight!
+    Narration: Aath baj gaye! [pause] Raj aur Simran... don't be late! [pause] Number eight! [0.85s pause] Single number ... 8!
+
+09. [Male | Dev Anand • Filmi Chase — Govinda Hype]
+    Dialogue: Nau do gyarah hone se pehle, feeling filmi fine — number nine!
+    Narration: Nau do gyarah hone se pehle, feeling filmi fine — number nine! [0.85s pause] Single number ... 9!
+
+10. [Female | Dus Bahaane — Bollywood Diva]
+    Dialogue: Dus bahaane karke... le gaye dil — number ten!
+    Narration: Dus bahaane karke... [pause] le gaye dil! [pause] Number ten! [0.85s pause] one, zero ... number 10!
+
+11. [Male | Amitabh • Don — Amitabh Baritone]
+    Dialogue: Gyarah mulkon ki police... Don ko dhoondh rahi hai — eleven!
+    Narration: Gyarah mulkon ki police... [pause] Don ko dhoondh rahi hai! [pause] Eleven! [0.85s pause] one, one ... number 11!
+
+12. [Female | Bhoot Bangla — Vidya Bold]
+    Dialogue: Baarah baje Bhoot Bangla, ring the haunted bell — twelve!
+    Narration: Baarah baje Bhoot Bangla... [pause] ring the haunted bell! [pause] Twelve! [0.85s pause] one, two ... number 12!
+
+13. [Female | Madhuri • Tezaab — Madhuri Classic]
+    Dialogue: Ek, do, teen... gyarah, baarah, TERAH! Madhuri on screen — thirteen!
+    Narration: Ek, do, teen... [pause] gyarah, baarah, TERAH! [pause] Madhuri on screen! [pause] Thirteen! [0.85s pause] one, three ... number 13!
+
+14. [Female | Rekha • Golden Era — Rekha Poetic]
+    Dialogue: Chaudhvin ka chaand ho... ya aaftaab ho — fourteen!
+    Narration: Chaudhvin ka chaand ho... [pause] ya aaftaab ho! [pause] Fourteen! [0.85s pause] one, four ... number 14!
+
+15. [Male | Deshbhakti — Filmi Hero]
+    Dialogue: Pandrah August ki shaan, Tiranga on the screen — fifteen!
+    Narration: Pandrah August ki shaan, Tiranga on the screen — fifteen! [0.85s pause] one, five ... number 15!
+
+16. [Female | Sridevi • Evergreen — Madhuri Classic]
+    Dialogue: Solah baras ki... baali umar ko salaam — sixteen!
+    Narration: Solah baras ki... [pause] baali umar ko salaam! [pause] Sixteen! [0.85s pause] one, six ... number 16!
+
+17. [Male | Amrish Puri • Villain — Amrish Puri Boom]
+    Dialogue: Satrah pe khatra... villain enters the scene — seventeen!
+    Narration: Satrah pe khatra... [pause] villain enters the scene! [pause] Seventeen! [0.85s pause] one, seven ... number 17!
+
+18. [Male | College Rom-Com — Shah Rukh Charm]
+    Dialogue: Athaarah saal ki umar, pehla pyaar on screen — eighteen!
+    Narration: Athaarah saal ki umar, pehla pyaar on screen — eighteen! [0.85s pause] one, eight ... number 18!
+
+19. [Female | Kareena • Poo Drama — Kareena (Geet)]
+    Dialogue: Unnees bees ka farq, Bollywood drama queen — nineteen!
+    Narration: Unnees bees ka farq... [pause] Bollywood drama queen! [pause] Nineteen! [0.85s pause] one, nine ... number 19!
+
+20. [Male | Suspense Classic — Amitabh Baritone]
+    Dialogue: Bees saal baad... inteqaam ki raat, thrillers aplenty — twenty!
+    Narration: Bees saal baad... [pause] thrillers aplenty! [pause] Twenty! [0.85s pause] two, zero ... number 20!
+
+21. [Male | Akshay • Hera Pheri — Baburao Comedy]
+    Dialogue: Ikkees din mein paisa double! Raju ka plan — twenty-one!
+    Narration: Ikkees din mein... [pause] paisa double! [pause] Twenty-one! [0.85s pause] two, one ... number 21!
+
+22. [Male | Baais Baar Senorita — Shah Rukh Charm]
+    Dialogue: Baais baar Senorita, love between two and two — twenty-two!
+    Narration: Baais baar Senorita, love between two and two — twenty-two! [0.85s pause] two, two ... number 22!
+
+23. [Male | Salman • Tere Naam — Salman Swag]
+    Dialogue: Teis saal ka hero, Tere Naam dance with me — twenty-three!
+    Narration: Teis saal ka hero, Tere Naam dance with me — twenty-three! [0.85s pause] two, three ... number 23!
+
+24. [Female | Non-Stop Masala — Bollywood Diva]
+    Dialogue: Chaubees ghante Bollywood masala, houseful roar — twenty-four!
+    Narration: Chaubees ghante Bollywood masala, houseful roar — twenty-four! [0.85s pause] two, four ... number 24!
+
+25. [Male | Silver Jubilee — Filmi Hero]
+    Dialogue: Pachchees hafte Silver Jubilee, crowd goes live — twenty-five!
+    Narration: Pachchees hafte Silver Jubilee, crowd goes live — twenty-five! [0.85s pause] two, five ... number 25!
+
+26. [Male | Akshay • Special 26 — Filmi Hero]
+    Dialogue: Special Chhabbees raid! Akshay Kumar's classic tricks — twenty-six!
+    Narration: Special Chhabbees raid! Akshay Kumar's classic tricks — twenty-six! [0.85s pause] two, six ... number 26!
+
+27. [Female | Alia • KJo Shaadi — Kareena (Geet)]
+    Dialogue: Sattais nakshatra, Karan Johar shaadi straight from heaven — twenty-seven!
+    Narration: Sattais nakshatra, Karan Johar shaadi straight from heaven — twenty-seven! [0.85s pause] two, seven ... number 27!
+
+28. [Male | Director Cut — Crime Master Gogo]
+    Dialogue: Athaais retakes ho gaye, director bole don't be late — twenty-eight!
+    Narration: Athaais retakes ho gaye, director bole don't be late — twenty-eight! [0.85s pause] two, eight ... number 28!
+
+29. [Female | Interval Rush — Bollywood Diva]
+    Dialogue: Untees pe interval, garam samosa popcorn line — twenty-nine!
+    Narration: Untees pe interval, garam samosa popcorn line — twenty-nine! [0.85s pause] two, nine ... number 29!
+
+30. [Male | Tees Maar Khan — Govinda Hype]
+    Dialogue: Tees Maar Khan! Full filmy flirty — thirty!
+    Narration: Tees Maar Khan! Full filmy flirty — thirty! [0.85s pause] three, zero ... number 30!
+
+31. [Female | Alia • Disco Deewane — Bollywood Diva]
+    Dialogue: Ikattees December party, Disco Deewane fun — thirty-one!
+    Narration: Ikattees December party, Disco Deewane fun — thirty-one! [0.85s pause] three, one ... number 31!
+
+32. [Male | Rajpal Yadav Laugh — Baburao Comedy]
+    Dialogue: Battees daant dikhake smile, Chup Chup Ke crew — thirty-two!
+    Narration: Battees daant dikhake smile, Chup Chup Ke crew — thirty-two! [0.85s pause] three, two ... number 32!
+
+33. [Male | Golmaal Chaos — Govinda Hype]
+    Dialogue: Taintees tak count karo, Golmaal comedy with glee — thirty-three!
+    Narration: Taintees tak count karo, Golmaal comedy with glee — thirty-three! [0.85s pause] three, three ... number 33!
+
+34. [Female | Hema Malini • Basanti — Hema (Basanti)]
+    Dialogue: Chautees baar Chal Dhanno! Basanti asks for more — thirty-four!
+    Narration: Chal Dhanno! [pause] Aaj teri Basanti ki izzat ka sawaal hai! [pause] Ask for more, thirty-four! [0.85s pause] three, four ... number 34!
+
+35. [Female | Vidya Balan • Dirty Picture — Vidya Bold]
+    Dialogue: Paintees MM reel! Entertainment, entertainment, keeping cinema alive — thirty-five!
+    Narration: Paintees MM reel! [pause] Entertainment, entertainment, aur entertainment! [pause] Thirty-five! [0.85s pause] three, five ... number 35!
+
+36. [Female | Shaadi Mix — Madhuri Classic]
+    Dialogue: Chhattees gun mil gaye! Shaadi wala remix — thirty-six!
+    Narration: Chhattees gun mil gaye! Shaadi wala remix — thirty-six! [0.85s pause] three, six ... number 36!
+
+37. [Male | Villain Den — Amrish Puri Boom]
+    Dialogue: Saintees saal purana villain, hiding from heaven — thirty-seven!
+    Narration: Saintees saal purana villain, hiding from heaven — thirty-seven! [0.85s pause] three, seven ... number 37!
+
+38. [Male | Sunny Deol • Damini — Sunny Deol Roar]
+    Dialogue: Yeh dhai kilo ka haath! Adtees second mein game over mate — thirty-eight!
+    Narration: Yeh dhai kilo ka haath... [pause] adtees second mein game over mate! [pause] Thirty-eight! [0.85s pause] three, eight ... number 38!
+
+39. [Female | Aishwarya • Kajra Re — Madhuri Classic]
+    Dialogue: Untaalees thumke, Kajra Re looking fine — thirty-nine!
+    Narration: Kajra Re, Kajra Re... [pause] untaalees thumke looking fine! [pause] Thirty-nine! [0.85s pause] three, nine ... number 39!
+
+40. [Male | Alibaba Beat — Filmi Hero]
+    Dialogue: Alibaba aur Chaalees Chor, naughty filmy — forty!
+    Narration: Alibaba aur Chaalees Chor, naughty filmy — forty! [0.85s pause] four, zero ... number 40!
+
+41. [Male | First Day Show — Govinda Hype]
+    Dialogue: Iktaalees crore opening, blockbuster number one — forty-one!
+    Narration: Iktaalees crore opening, blockbuster number one — forty-one! [0.85s pause] four, one ... number 41!
+
+42. [Male | Hrithik • Koi Mil Gaya — Baburao Comedy]
+    Dialogue: Dhoop! Jaadoo bole dhoop, Koi Mil Gaya calling you — forty-two!
+    Narration: Dhoop! [pause] Jaadoo bole dhoop, calling you! [pause] Forty-two! [0.85s pause] four, two ... number 42!
+
+43. [Female | Amrish / Kajol • DDLJ — Kajol Expressive]
+    Dialogue: Ja Simran ja, jee le apni zindagi — forty-three!
+    Narration: Ja Simran ja... [pause] jee le apni zindagi! [pause] Forty-three! [0.85s pause] four, three ... number 43!
+
+44. [Male | SRK • Chaiyya Chaiyya — Shah Rukh Charm]
+    Dialogue: Chawaalees degrees garmi, Chaiyya Chaiyya train roar — forty-four!
+    Narration: Chawaalees degrees garmi, Chaiyya Chaiyya train roar — forty-four! [0.85s pause] four, four ... number 44!
+
+45. [Female | Halfway Dance — Bollywood Diva]
+    Dialogue: Paintaalees minute interval, hands up, feeling alive — forty-five!
+    Narration: Paintaalees minute interval, hands up, feeling alive — forty-five! [0.85s pause] four, five ... number 45!
+
+46. [Male | Govinda • 90s Masala — Govinda Hype]
+    Dialogue: Chhiyaalees dancers peeche, Govinda's classic tricks — forty-six!
+    Narration: Chhiyaalees dancers peeche, Govinda's classic tricks — forty-six! [0.85s pause] four, six ... number 46!
+
+47. [Male | Sunny Deol • Border — Sunny Deol Roar]
+    Dialogue: Saintaalees ki azaadi, Border anthem from heaven — forty-seven!
+    Narration: Saintaalees ki azaadi, Border anthem from heaven — forty-seven! [0.85s pause] four, seven ... number 47!
+
+48. [Female | Sangeet Night — Madhuri Classic]
+    Dialogue: Adtaalees ghante non-stop sangeet, open the shaadi gate — forty-eight!
+    Narration: Adtaalees ghante non-stop sangeet, open the shaadi gate — forty-eight! [0.85s pause] four, eight ... number 48!
+
+49. [Male | Amrish Puri • Mr. India — Amrish Puri Boom]
+    Dialogue: Mogambo... khush hua! Feeling villainously fine — forty-nine!
+    Narration: Mogambo... [pause] khush hua! [pause] Feeling fine, forty-nine! [0.85s pause] four, nine ... number 49!
+
+50. [Male | Amjad Khan • Gabbar — Gabbar Drawl]
+    Dialogue: Pachaas-pachaas kos door jab bachcha rota hai, toh maa kehti hai so ja, warna Gabbar aa jayega — fifty!
+    Narration: Pachaas-pachaas kos door... [pause] jab bachcha rota hai... [pause] toh maa kehti hai so ja... warna Gabbar aa jayega! [pause] Fifty! [0.85s pause] five, zero ... number 50!
+
+51. [Female | Shagun Lifafa — Bollywood Diva]
+    Dialogue: Ikyaavan rupaye ka shagun, shaadi mein number one — fifty-one!
+    Narration: Ikyaavan rupaye ka shagun, shaadi mein number one — fifty-one! [0.85s pause] five, one ... number 51!
+
+52. [Male | Saif • Race Twist — Filmi Hero]
+    Dialogue: Baavan patton ka khel, Race twist right on through — fifty-two!
+    Narration: Baavan patton ka khel, Race twist right on through — fifty-two! [0.85s pause] five, two ... number 52!
+
+53. [Male | Shashi Kapoor • Deewaar — Amitabh Baritone]
+    Dialogue: Tumhare paas kya hai? Mere paas Maa hai, dil se free — fifty-three!
+    Narration: Tumhare paas kya hai? [pause] Mere paas... Maa hai! [pause] Dil se free, fifty-three! [0.85s pause] five, three ... number 53!
+
+54. [Male | Rohit Shetty Action — Sunny Deol Roar]
+    Dialogue: Chauvan gaadiyan udi hawa mein, Rohit Shetty's roar — fifty-four!
+    Narration: Chauvan gaadiyan udi hawa mein, Rohit Shetty's roar — fifty-four! [0.85s pause] five, four ... number 54!
+
+55. [Male | Anil Kapoor • Jhakaas — Govinda Hype]
+    Dialogue: Pachpan mein bhi bachpan, Anil Kapoor jhakaas jive — fifty-five!
+    Narration: Pachpan mein bhi bachpan... [pause] ekdum Jhakaas jive! [pause] Fifty-five! [0.85s pause] five, five ... number 55!
+
+56. [Female | Malaika • Munni Badnaam — Bollywood Diva]
+    Dialogue: Chhappan bhog aur Munni Badnaam remix — fifty-six!
+    Narration: Munni badnaam hui... [pause] chhappan bhog remix! [pause] Fifty-six! [0.85s pause] five, six ... number 56!
+
+57. [Male | Paresh Rawal • Baburao — Baburao Comedy]
+    Dialogue: Utha le re baba! Baburao prays straight to heaven — fifty-seven!
+    Narration: Utha le re baba! [pause] Baburao prays straight to heaven! [pause] Fifty-seven! [0.85s pause] five, seven ... number 57!
+
+58. [Male | Climax Fight — Sunny Deol Roar]
+    Dialogue: Athaavan minute climax fight, hero makes villain wait — fifty-eight!
+    Narration: Athaavan minute climax fight, hero makes villain wait — fifty-eight! [0.85s pause] five, eight ... number 58!
+
+59. [Male | Rajesh Khanna • Amar Prem — Shah Rukh Charm]
+    Dialogue: Pushpa... I hate tears! Classic Rajesh Khanna line — fifty-nine!
+    Narration: Pushpa... [pause] I hate tears! [pause] Classic line, fifty-nine! [0.85s pause] five, nine ... number 59!
+
+60. [Female | Golden Evergreen Hits — Rekha Poetic]
+    Dialogue: Saath saal ke golden hits, melody so nifty — sixty!
+    Narration: Saath saal ke golden hits, melody so nifty — sixty! [0.85s pause] six, zero ... number 60!
+
+61. [Male | Vicky Kaushal • Uri — Sunny Deol Roar]
+    Dialogue: How's the josh?! High sir! Mission number one — sixty-one!
+    Narration: How's the josh?! [pause] High sir! [pause] Mission number one, sixty-one! [0.85s pause] six, one ... number 61!
+
+62. [Male | Rajesh Khanna • Anand — Shah Rukh Charm]
+    Dialogue: Babu Moshai, zindagi badi honi chahiye, lambi nahi, true — sixty-two!
+    Narration: Babu Moshai... [pause] zindagi badi honi chahiye, lambi nahi! [pause] So true, sixty-two! [0.85s pause] six, two ... number 62!
+
+63. [Female | Kareena • Geet — Kareena (Geet)]
+    Dialogue: Dekho, main apni favourite hoon! Geet dances with glee — sixty-three!
+    Narration: Dekho na... [pause] main apni favourite hoon! [pause] Dances with glee, sixty-three! [0.85s pause] six, three ... number 63!
+
+64. [Female | Madhuri • Kathak Queen — Madhuri Classic]
+    Dialogue: Chausath kalaaon ki rani, Madhuri rules the floor — sixty-four!
+    Narration: Chausath kalaaon ki rani, Madhuri rules the floor — sixty-four! [0.85s pause] six, four ... number 64!
+
+65. [Male | Mithun • Disco Dancer — Govinda Hype]
+    Dialogue: Jimmy Jimmy Jimmy aaja, Mithun disco jive — sixty-five!
+    Narration: Jimmy Jimmy Jimmy... [pause] aaja aaja, disco jive! [pause] Sixty-five! [0.85s pause] six, five ... number 65!
+
+66. [Male | Shah Rukh • DDLJ — Shah Rukh Charm]
+    Dialogue: Bade bade deshon mein, chhoti baatein, SRK magic tricks — sixty-six!
+    Narration: Bade bade deshon mein... [pause] aisi chhoti chhoti baatein hoti rehti hain, Senorita! [pause] Magic tricks, sixty-six! [0.85s pause] six, six ... number 66!
+
+67. [Male | Sunny Deol • Damini — Sunny Deol Roar]
+    Dialogue: Tareekh pe tareekh! Insaaf mangta from heaven — sixty-seven!
+    Narration: Tareekh pe tareekh! [pause] Tareekh pe tareekh! [pause] Insaaf from heaven, sixty-seven! [0.85s pause] six, seven ... number 67!
+
+68. [Male | Shakti Kapoor • Gogo — Crime Master Gogo]
+    Dialogue: Aaya hoon kuch toh lekar jaunga, Crime Master Gogo don't be late — sixty-eight!
+    Narration: Aaya hoon... [pause] kuch toh lekar jaunga! [pause] Crime Master Gogo don't be late, sixty-eight! [0.85s pause] six, eight ... number 68!
+
+69. [Female | Kajol • KKHH — Kajol Expressive]
+    Dialogue: Rahul is a cheater! Kuch Kuch Hota Hai, pyaar ka sign — sixty-nine!
+    Narration: Rahul is a cheater! [pause] Kuch Kuch Hota Hai... pyaar ka sign! [pause] Sixty-nine! [0.85s pause] six, nine ... number 69!
+
+70. [Male | Shah Rukh • Chak De India — Shah Rukh Charm]
+    Dialogue: Sattar minute! Sattar minute hain tumhare paas, Chak De India — seventy!
+    Narration: Sattar minute... [pause] sattar minute hain tumhare paas! [pause] Chak De India, seventy! [0.85s pause] seven, zero ... number 70!
+
+71. [Female | Dhoom Machale — Bollywood Diva]
+    Dialogue: Dhoom machale dhoom! Chase begins on the run — seventy-one!
+    Narration: Dhoom machale... [pause] chase begins on the run! [pause] Seventy-one! [0.85s pause] seven, one ... number 71!
+
+72. [Female | Kangana • Queen — Kareena (Geet)]
+    Dialogue: Bahattar ghante baraat, London Thumakda with the crew — seventy-two!
+    Narration: Bahattar ghante baraat... [pause] London Thumakda with the crew! [pause] Seventy-two! [0.85s pause] seven, two ... number 72!
+
+73. [Female | Katrina • ZNMD — Bollywood Diva]
+    Dialogue: Zindagi Na Milegi Dobara, live wild and free — seventy-three!
+    Narration: Zindagi Na Milegi Dobara, live wild and free — seventy-three! [0.85s pause] seven, three ... number 73!
+
+74. [Male | Amitabh • Shahenshah — Amitabh Baritone]
+    Dialogue: Rishte mein toh hum tumhare baap lagte hain, naam hai Shahenshah, hear him roar — seventy-four!
+    Narration: Rishte mein toh hum tumhare baap lagte hain... [pause] naam hai... Shahenshah! [pause] Hear him roar, seventy-four! [0.85s pause] seven, four ... number 74!
+
+75. [Female | Sridevi • Hawa Hawai — Madhuri Classic]
+    Dialogue: Kehte hain mujhko Hawa Hawai! Diamond Jubilee alive — seventy-five!
+    Narration: Kehte hain mujhko... [pause] Hawa Hawai! [pause] Diamond Jubilee, seventy-five! [0.85s pause] seven, five ... number 75!
+
+76. [Male | Shatrughan Sinha — Amitabh Baritone]
+    Dialogue: Khaaa... moosh! Shatrughan Sinha stops all tricks — seventy-six!
+    Narration: Khaaa... [pause] moosh! [pause] Stops all tricks, seventy-six! [0.85s pause] seven, six ... number 76!
+
+77. [Male | Jai & Veeru • Sholay — Dharmendra Style]
+    Dialogue: Sattar-saat jodi, Jai aur Veeru straight from heaven — seventy-seven!
+    Narration: Sattar-saat jodi, Jai aur Veeru straight from heaven — seventy-seven! [0.85s pause] seven, seven ... number 77!
+
+78. [Male | SRK • Don — Shah Rukh Charm]
+    Dialogue: Don ko pakadna mushkil hi nahi, namumkin hai, better not wait — seventy-eight!
+    Narration: Don ko pakadna mushkil hi nahi... [pause] namumkin hai! [pause] Better not wait, seventy-eight! [0.85s pause] seven, eight ... number 78!
+
+79. [Female | Rekha • Umrao Jaan — Rekha Poetic]
+    Dialogue: In aankhon ki masti ke mastaane hazaaron hain, Rekha shines fine — seventy-nine!
+    Narration: In aankhon ki masti ke... [pause] mastaane hazaaron hain! [pause] Shines fine, seventy-nine! [0.85s pause] seven, nine ... number 79!
+
+80. [Male | Filmi Bling — Salman Swag]
+    Dialogue: Assi hazaar ke shoes, Bollywood bling aplenty — eighty!
+    Narration: Assi hazaar ke shoes, Bollywood bling aplenty — eighty! [0.85s pause] eight, zero ... number 80!
+
+81. [Male | Dharmendra • Sholay — Dharmendra Style]
+    Dialogue: Basanti! In kutton ke saamne mat naachna, run Veeru run — eighty-one!
+    Narration: Basanti! [pause] In kutton ke saamne... [pause] mat naachna! [pause] Run Veeru run, eighty-one! [0.85s pause] eight, one ... number 81!
+
+82. [Female | Sonakshi • Dabangg — Deepika Dramatic]
+    Dialogue: Thappad se darr nahi lagta sahab, pyaar se lagta hai, true — eighty-two!
+    Narration: Thappad se darr nahi lagta sahab... [pause] pyaar se lagta hai! [pause] So true, eighty-two! [0.85s pause] eight, two ... number 82!
+
+83. [Male | Ranveer • 83 World Cup — Filmi Hero]
+    Dialogue: Tiraasi World Cup! Kapil Dev brings home victory — eighty-three!
+    Narration: Tiraasi World Cup! [pause] Kapil Dev brings home victory! [pause] Eighty-three! [0.85s pause] eight, three ... number 83!
+
+84. [Male | Ajay Devgn • Singham — Sunny Deol Roar]
+    Dialogue: Aata maajhi satakli! Hear Singham roar — eighty-four!
+    Narration: Aata maajhi... [pause] satakli! [pause] Hear Singham roar, eighty-four! [0.85s pause] eight, four ... number 84!
+
+85. [Male | Mithun • Disco Fever — Govinda Hype]
+    Dialogue: I am a Disco Dancer, staying alive — eighty-five!
+    Narration: I am a Disco Dancer, staying alive — eighty-five! [0.85s pause] eight, five ... number 85!
+
+86. [Female | Vidya • Bhool Bhulaiyaa — Vidya Bold]
+    Dialogue: Chhiyaasi baar Aami Je Tomar, Bhool Bhulaiyaa tricks — eighty-six!
+    Narration: Chhiyaasi baar... [pause] Aami Je Tomar! [pause] Tricks, eighty-six! [0.85s pause] eight, six ... number 86!
+
+87. [Male | Sholay Anthem — Dharmendra Style]
+    Dialogue: Yeh dosti hum nahi todenge, friendship straight from heaven — eighty-seven!
+    Narration: Yeh dosti... [pause] hum nahi todenge! [pause] Straight from heaven, eighty-seven! [0.85s pause] eight, seven ... number 87!
+
+88. [Female | Sridevi • Nagina Dance — Madhuri Classic]
+    Dialogue: Main teri dushman, dushman tu mera, Nagin dance don't be late — eighty-eight!
+    Narration: Main teri dushman... [pause] dushman tu mera! [pause] Don't be late, eighty-eight! [0.85s pause] eight, eight ... number 88!
+
+89. [Female | Alia • Rocky Rani — Kareena (Geet)]
+    Dialogue: Navaasi pe What Jhumka, confetti looking fine — eighty-nine!
+    Narration: Navaasi pe What Jhumka, confetti looking fine — eighty-nine! [0.85s pause] eight, nine ... number 89!
+
+90. [Male | Shah Rukh • Om Shanti Om — Shah Rukh Charm]
+    Dialogue: Picture abhi baaki hai mere dost! Nabbe pe Full House aplenty — ninety!
+    Narration: Picture abhi baaki hai... [pause] mere dost! [pause] Nabbe pe Full House, ninety! [0.85s pause] nine, zero ... number 90!

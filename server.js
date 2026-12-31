@@ -71,6 +71,27 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  // Serve pre-rendered studio narration MP3 clips
+  if (req.method === "GET" && urlPath.startsWith("/clips/") && urlPath.endsWith(".mp3")) {
+    const base = path.basename(urlPath, ".mp3");
+    if (!/^(0[1-9]|[1-8][0-9]|90)$/.test(base)) {
+      res.writeHead(404);
+      res.end("Not found");
+      return;
+    }
+    const mp3Path = path.join(ROOT, "clips", `${base}.mp3`);
+    fs.readFile(mp3Path, (err, data) => {
+      if (err) {
+        res.writeHead(404);
+        res.end("Clip not found");
+        return;
+      }
+      res.writeHead(200, { "Content-Type": "audio/mpeg", "Content-Length": data.length });
+      res.end(data);
+    });
+    return;
+  }
+
   // Serve WAV sound files for Browser Audio fallback too
   if (req.method === "GET" && urlPath.startsWith("/sounds/") && urlPath.endsWith(".wav")) {
     const base = path.basename(urlPath, ".wav");

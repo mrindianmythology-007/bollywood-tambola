@@ -941,6 +941,14 @@
               <span id="engineBadge" style="font-size:11.5px;color:var(--gold);font-weight:700;">iPhone / Web Audio</span>
             </div>
 
+            <div class="field">
+              <label for="narrationEngine">Narration Mode</label>
+              <select id="narrationEngine">
+                <option value="studio" selected>🎬 Studio Suno-Style Narration (90 MP3 Clips)</option>
+                <option value="live">🎙️ Live Device TTS (Custom Voice/Speed)</option>
+              </select>
+            </div>
+
             <div class="two-col">
               <div class="field" id="outputField">
                 <label for="rhythmStyle">Masala Beat</label>
@@ -1785,6 +1793,7 @@
       recentStrip: document.getElementById("recentStrip"),
       masterBoard: document.getElementById("masterBoard"),
       engineBadge: document.getElementById("engineBadge"),
+      narrationEngine: document.getElementById("narrationEngine"),
       macOutputRow: document.getElementById("macOutputRow"),
       audioOutput: document.getElementById("audioOutput"),
       rhythmStyle: document.getElementById("rhythmStyle"),
@@ -1976,15 +1985,72 @@
       showToast("🏆 House Full! All 90 unique Bollywood numbers called!");
     }
 
+    // Play pre-rendered studio Bollywood MP3 clip (clips/01.mp3 .. clips/90.mp3)
+    const prefetchedClips = new Set();
+    function prefetchClip(num) {
+      if (!num || num < 1 || num > 90 || prefetchedClips.has(num)) return;
+      prefetchedClips.add(num);
+      const pad = String(num).padStart(2, "0");
+      fetch(`./clips/${pad}.mp3`).catch(() => {});
+    }
+
+    function playStudioClip(num, myToken) {
+      return new Promise((resolve) => {
+        if (isMuted || getVolume() <= 0 || myToken !== audioToken) return resolve(false);
+        const pad = String(num).padStart(2, "0");
+        const clipUrl = `./clips/${pad}.mp3`;
+        let done = false;
+        const finish = (ok) => {
+          if (done) return;
+          done = true;
+          clearTimeout(safety);
+          beatPlayer.onended = null;
+          beatPlayer.onerror = null;
+          el.micBadge.classList.remove("show");
+          resolve(ok);
+        };
+        const safety = setTimeout(() => finish(true), 22000);
+
+        try {
+          beatPlayer.pause();
+          beatPlayer.src = clipUrl;
+          beatPlayer.dataset.beat = `clip_${pad}`;
+          beatPlayer.volume = Math.min(1, getVolume());
+          el.micBadge.classList.add("show");
+          beatPlayer.onended = () => finish(true);
+          beatPlayer.onerror = () => finish(false);
+          const p = beatPlayer.play();
+          if (p && typeof p.then === "function") {
+            p.then(() => {
+              el.audioStatusHint.textContent = `🎬 Studio Narration #${pad} playing`;
+            }).catch(() => finish(false));
+          }
+        } catch (_) {
+          finish(false);
+        }
+      });
+    }
+
     async function performCallAudio(num) {
       const myToken = ++audioToken;
       const info = CALLS[num];
       const digits = formatDigitsCall(num);
       const effGender = resolveEffectiveGender(info.gender);
       const persona = PERSONAS[info.persona] || (effGender === "female" ? PERSONAS.heroine : PERSONAS.hero);
-      const voiceOpts = { gender: info.gender, persona: info.persona };
+
+      // Prefetch the next upcoming ball in the deck so auto-call has zero buffering lag on iPhone
+      if (state.index < 90) prefetchClip(state.deck[state.index]);
 
       el.rhythmEq.classList.add("active");
+
+      // Default Mode: Play pre-rendered studio Bollywood Suno-style narration MP3!
+      if (el.narrationEngine.value === "studio" && !isMuted && (el.voiceToggle.checked || el.beatsToggle.checked)) {
+        const played = await playStudioClip(num, myToken);
+        if (myToken === audioToken) el.rhythmEq.classList.remove("active");
+        if (played || myToken !== audioToken) return;
+      }
+
+      // Live TTS Fallback / Mode
       const beatWait = await playBeat(el.rhythmStyle.value);
       if (beatWait > 0 && el.beatsToggle.checked && !isMuted) {
         if (!(await waitWithToken(beatWait, myToken))) return;
@@ -1997,7 +2063,6 @@
 
       for (let i = 0; i < beats.length; i++) {
         if (myToken !== audioToken) return;
-        // Build dramatic tension on the punchline beat (second-to-last or last phrase)
         const isPunchline = beats.length > 2 && i === beats.length - 2;
         const beatRate = isPunchline ? Math.max(0.70, persona.rate - 0.05) : persona.rate;
         const beatPitch = isPunchline ? Math.min(1.45, persona.pitch + 0.06) : persona.pitch;
@@ -2012,7 +2077,6 @@
       if (el.voiceToggle.checked && !isMuted) {
         if (!(await waitWithToken(850, myToken))) return;
 
-        // Clear announcement cadence for the repeated number in the same character's gender voice
         const repeatOpts = { gender: info.gender, persona: effGender === "female" ? "heroine" : "hero", rate: 0.96 };
         if (el.digitsToggle.checked) {
           await speakText(digits.prefix, myToken, repeatOpts);
@@ -2195,6 +2259,16 @@
       if (isMuted) { isMuted = false; updateMuteUI(); }
       const myToken = ++audioToken;
       el.rhythmEq.classList.add("active");
+      if (el.narrationEngine.value === "studio") {
+        el.audioStatusHint.textContent = "🎬 Playing Studio Gabbar #03 sample...";
+        showToast("🎬 Sound Check: Gabbar & Sambha Studio Clip (#03)!");
+        const ok = await playStudioClip(3, myToken);
+        if (myToken === audioToken) {
+          el.rhythmEq.classList.remove("active");
+          el.audioStatusHint.textContent = ok ? "✅ Studio MP3 clips ready to roll!" : "⚠️ Switched to Live TTS";
+        }
+        return;
+      }
       el.audioStatusHint.textContent = "🔊 Audio unlocked! Playing Dhol & voice...";
       showToast("🥁 Playing Bollywood beat & voice check!");
       const waitMs = await playBeat(el.rhythmStyle.value);
