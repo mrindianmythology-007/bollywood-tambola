@@ -1991,14 +1991,14 @@
       if (!num || num < 1 || num > 90 || prefetchedClips.has(num)) return;
       prefetchedClips.add(num);
       const pad = String(num).padStart(2, "0");
-      fetch(`./clips/${pad}.mp3`).catch(() => {});
+      fetch(`./clips/${pad}.mp3?v=2`).catch(() => {});
     }
 
     function playStudioClip(num, myToken) {
       return new Promise((resolve) => {
         if (isMuted || getVolume() <= 0 || myToken !== audioToken) return resolve(false);
         const pad = String(num).padStart(2, "0");
-        const clipUrl = `./clips/${pad}.mp3`;
+        const clipUrl = `./clips/${pad}.mp3?v=2`;
         let done = false;
         const finish = (ok) => {
           if (done) return;
